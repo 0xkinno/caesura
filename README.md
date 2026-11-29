@@ -10,8 +10,6 @@
 
 <p align="center"><b>Read and write your Telegram at a glance and hands-free, in the pauses of the conversation you are actually having.</b></p>
 
-<img src="docs/shots/landing.png" alt="CAESURA landing page" width="100%">
-
 CAESURA is an app for Even G2 glasses. It keeps your Telegram quiet while someone is talking to you, using the glasses microphone's own
 sense of who is speaking. When the conversation pauses it shows the one message that matters, with a reply already written, and one tap
 on the ring sends it from your own account.
@@ -27,13 +25,13 @@ on the ring sends it from your own account.
 | Measured | 83% of display time overlapping speech when messages show on arrival, 11% with CAESURA, on 97.4 hours of real meetings. 1 tap to reply. 175 tests. Misses published below |
 
 <table>
-<tr><td><img src="docs/sim/happy-01-talking.png" alt="Held while she talks: the display is empty except a dim count"></td><td><img src="docs/sim/happy-05-pause-card-long.png" alt="The pause: one card with a drafted reply"></td></tr>
-<tr><td><img src="docs/sim/happy-07-sent.png" alt="Sent from her own account, with a minute to retract"></td><td><img src="docs/sim/happy-08-after-summary.png" alt="After the conversation: a summary of what was held"></td></tr>
-<tr><td align="center">Held while she talks</td><td align="center">The pause: one card</td></tr>
-<tr><td align="center">Sent from her own account</td><td align="center">After: what she missed</td></tr>
+<tr><td width="50%"><img src="docs/shots/readme-landing.png" alt="CAESURA landing page" width="100%"></td><td width="50%"><img src="docs/shots/readme-desk.png" alt="The desk: glasses display, engine timeline, held queue" width="100%"></td></tr>
+<tr><td align="center">The landing page</td><td align="center">The desk: the decision, visible</td></tr>
+<tr><td width="50%"><img src="docs/shots/readme-happy-07-sent.png" alt="Glasses frame: sent from her own account, a minute to retract" width="100%"></td><td width="50%"><img src="docs/shots/readme-happy-08-after-summary.png" alt="Glasses frame: after the conversation, a summary of what was held" width="100%"></td></tr>
+<tr><td align="center">Glasses: sent from her own account</td><td align="center">Glasses: after the conversation</td></tr>
 </table>
 
-Frames are real captures from the Even Hub simulator, with a conversation played into its microphone. The voices are generated.
+The top row is the product pages. The bottom row is real captures from the Even Hub simulator with a conversation played into its microphone. The voices are generated.
 
 ## The problem
 
