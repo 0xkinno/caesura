@@ -125,6 +125,20 @@ describe('one tap sends, bound to what was on screen', () => {
     expect(r.tg.sent).toHaveLength(0)
   })
 
+  it('a refusal that lands while someone is speaking waits for the next pause instead of appearing mid-speech', async () => {
+    const r = await makeRig()
+    await toCard(r)
+    r.bridge.emit({ kind: 'tap', source: 2 }); await settle()
+    r.tg.post('dispatch', 'Omar', 'Wait, it is gate 3 not gate 2')
+    await r.speak(600, 'other') // speech resumes while the undo is still counting
+    r.clock.advance(4200); await settle()
+    await r.speak(800, 'other')
+    expect(r.tg.sent).toHaveLength(0)
+    expect(r.contents().card).toBe('') // nothing on the display while they talk
+    await r.speak(1500, 'self'); await r.silence(2600); await settle()
+    expect(r.contents().card).toContain('Changed: new message from Omar. Review.')
+  })
+
   it('row 2: an edit before the send is refused', async () => {
     const r = await makeRig()
     await toCard(r)

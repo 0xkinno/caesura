@@ -128,6 +128,8 @@ export class Controller {
   private pendingResult: Screen | null = null
   /** The conversation ended while the wearer was mid-send or speaking a reply: the summary waits its turn. */
   private afterPending = false
+  /** A refused send re-renders its card, but not while someone is speaking: it waits for the next pause. */
+  private queuedUi: Ui | null = null
   /** audio wall time of the most recent window, to time collapses */
   private lastWindowWall = 0
 
@@ -390,6 +392,14 @@ export class Controller {
 
   private onRelease() {
     if (!this.settings.value.holding) return
+    if (this.queuedUi) {
+      const q = this.queuedUi
+      this.queuedUi = null
+      this.ui = q
+      this.visible = true
+      this.render()
+      return
+    }
     if (this.pendingResult) {
       const r = this.pendingResult
       this.pendingResult = null
@@ -819,7 +829,16 @@ export class Controller {
     const notice = s.reason === 'NEW_MESSAGE' ? `Changed: new message from ${who}. Review.` : s.reason === 'EDITED' ? 'Changed: message edited. Review.' : s.reason === 'DELETED' ? 'Changed: message deleted. Review.' : 'Changed: card out of date. Review.'
     const opts = override ? buildOptions({ messageText: override.text, draft: null, calendarEndHHMM: this.calendarEndLabel() }).options : this.optionsFor(target)
     const shown: ChatView = override ? { ...this.shownView(target), msgId: override.msgId } : this.shownView(target)
-    this.ui = { k: 'card', itemId: target.id, opts, idx: 0, shown, notice, ...(override ? { override } : {}), since: now, touched: false }
+    const next: Ui = { k: 'card', itemId: target.id, opts, idx: 0, shown, notice, ...(override ? { override } : {}), since: now, touched: false }
+    if (this.engine.inSpeech || this.engine.openCount > 0 || (!this.visible && this.engine.phase === 'TALKING')) {
+      this.queuedUi = next
+      this.visible = false
+      this.ui = { k: 'none' }
+      this.log('refused', 'the changed card waits for the next pause')
+      this.render()
+      return
+    }
+    this.ui = next
     this.visible = true
     this.render()
     this.armSeen(target)
