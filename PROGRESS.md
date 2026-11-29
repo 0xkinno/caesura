@@ -12,9 +12,11 @@
 - Phase 9: README, PITCH, JUDGE, submission notes.
 - 175 tests passing, end to end desk runs passing on the live site.
 
+- Phase 9.2: demo video recorded on the live site (`apps/site/public/caesura-demo.mp4`, 2:58), generated narration and voices labelled in the picture.
+- Telegram connection observed on the live `/setup` page; a test-send-and-retract tool added for the owner's own login.
+
 ## Not done, and why
-- Real Telegram login and a real sent message (Phase 5.1): needs a Telegram `api_id` and `api_hash`.
-- Video (9.2): to record from the desk and the simulator captures.
+- A completed Telegram login and a real sent message (Phase 5.1): needs the owner's own phone code, entered by the owner on `/setup`.
 - Red team rounds (9.4) and the lane check (0.4, 9.5): the gallery sits behind a human check.
 - Widgets and notify on hardware (7.3): no glasses.
 - Redis for persistent counters: the Upstash integration has to be added in the Vercel dashboard.

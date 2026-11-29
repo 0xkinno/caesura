@@ -22,9 +22,9 @@ own account. The person across the table never sees you look away.
 | Desk (no glasses needed) | https://caesura-kohl.vercel.app/desk |
 | For judges | https://caesura-kohl.vercel.app/judge, 60 second walk |
 | Glasses app | `npx @evenrealities/evenhub-simulator "https://caesura-kohl.vercel.app/g/?demo=1"` and [`caesura.ehpk`](https://caesura-kohl.vercel.app/caesura.ehpk) |
-| Video | added after recording |
+| Video | [2:59, narrated, recorded on the live site](https://caesura-kohl.vercel.app/caesura-demo.mp4) (generated voices and a scripted Telegram, labelled in the picture) |
 | Tracks | 01 Messaging & News (main), 04 AI Assistants & Work, Best Telegram integration |
-| Measured | 83% of display time overlapping speech when messages show on arrival, 11% with CAESURA, on 97.4 hours of real meetings. 1 tap to reply. 176 tests. Misses published below |
+| Measured | 83% of display time overlapping speech when messages show on arrival, 11% with CAESURA, on 97.4 hours of real meetings. 1 tap to reply. 178 tests. Misses published below |
 
 <table>
 <tr><td width="50%"><img src="docs/shots/readme-landing.png" alt="CAESURA landing page" width="100%"></td><td width="50%"><img src="docs/shots/readme-desk.png" alt="The desk: glasses display, engine timeline, held queue" width="100%"></td></tr>
@@ -211,6 +211,13 @@ That is about 53 times less time with a message in your eye while someone speaks
 
 The first full run exposed a real bug (continuous speech treated as a stuck noise floor); we fixed it and kept the evidence. Three earlier runs sit in `docs/results/`.
 
+### What the data says to build next
+
+Only 23% of pauses last the four seconds a full card wants, and that is mostly the nature of dense meetings: given a silence that has
+reached 3 s, just 25% last four more, and waiting longer halves the chances (`docs/FINDINGS.md`, follow-up analysis). A higher
+threshold cannot fix it, so the next version changes the card, not the threshold: a glance card (sender and six words, readable in
+about a second and a half) for a short pause, growing to the full card when the silence has already run long.
+
 ## Break it yourself
 
 On the [desk](https://caesura-kohl.vercel.app/desk): press **Play the recorded run**, then **Tap** when the card appears. Then try a new message before the tap, a prompt injection, speech resuming, a slow link, dropped speaker labels. The twelve conditions and where each is tested: [`docs/PROOF.md`](docs/PROOF.md). To check the Telegram claim yourself, log in at [`/setup`](https://caesura-kohl.vercel.app/setup) and watch the network panel: only Telegram hosts carry your messages.
@@ -219,7 +226,7 @@ On the [desk](https://caesura-kohl.vercel.app/desk): press **Play the recorded r
 
 | Part | Status |
 |---|---|
-| Turn-taking, hold, send binding, undo, retract | Live and tested (176 tests, property tests at 1,000 runs) |
+| Turn-taking, hold, send binding, undo, retract | Live and tested (178 tests, property tests at 1,000 runs) |
 | Drafts (OpenRouter, Llama 3.3 70B), speech to text (Groq Whisper) | Live: measured round trips in `docs/results/live.json` |
 | Telegram account adapter | Built and contract tested against a fake client. On the live site it connects to Telegram and reaches the phone prompt; a completed login needs your own code (see `docs/EVIDENCE.md`) |
 | Telegram in the demo and desk | Scripted stand-in, labelled as such |
@@ -244,7 +251,7 @@ data/ami         170 meeting speaker-turn files with attribution
 ```bash
 git clone https://github.com/0xkinno/caesura && cd caesura
 pnpm install
-pnpm test        # 176 tests, offline
+pnpm test        # 178 tests, offline
 pnpm proof       # regenerates docs/FACTS.json and docs/PROOF.md from the 170 meetings, no key needed
 pnpm build:all   # site at / and the glasses app at /g/
 ```

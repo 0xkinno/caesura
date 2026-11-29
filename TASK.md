@@ -40,7 +40,7 @@ Tick each task the moment it is done.
 - [x] 4.3 Contract tests for each function
 
 ### Phase 5. First complete loop, end to end (submittable checkpoint)
-- [ ] 5.1 Real run: two Telegram accounts (Kinnoski's own), a test group, a recorded two-voice conversation played into the simulator mic; held, released, replied, retracted; message ids in `docs/EVIDENCE.md` (blocked on a Telegram api_id and api_hash; see docs/EVIDENCE.md)
+- [ ] 5.1 Real run: two Telegram accounts (Kinnoski's own), a test group, a recorded two-voice conversation played into the simulator mic; held, released, replied, retracted; message ids in `docs/EVIDENCE.md` (api_id and api_hash are set and the connection is observed; a completed login needs the owner's own phone code on /setup; see docs/EVIDENCE.md)
 - [x] 5.2 Deploy glasses bundle to `/g/` and site to `/`; `evenhub pack`; attach `.ehpk` to a GitHub release
 - [x] 5.3 Minimal README with live links (replaced in Phase 9)
 
@@ -66,7 +66,7 @@ Tick each task the moment it is done.
 
 ### Phase 9. Presentation
 - [x] 9.1 README per Section 14 from FACTS.json; 2x2 shots; mermaid diagrams render on GitHub
-- [ ] 9.2 Video per Section 15; upload (Kinnoski uploads to YouTube if needed) (video: to record)
+- [x] 9.2 Video per Section 15; upload (Kinnoski uploads to YouTube if needed) (recorded on the live site, 2:58: apps/site/public/caesura-demo.mp4; upload to YouTube is the owner's)
 - [x] 9.3 `PITCH.md`, `SUBMISSION_DORAHACKS.md` (live form fields), feature requests (5)
 - [ ] 9.4 Red team rounds until clean (16.10) (red team: pending)
 - [ ] 9.5 Lane check round two (V5 22.8) on the gallery; if a direct rival appears, lead the judge door with what only CAESURA proves

@@ -13,6 +13,7 @@ real data (AMI Meeting Corpus recordings, generated voices that are labelled as 
 | Real audio front end | `docs/results/vad-agreement.json` |
 | Live draft and speech to text | `docs/results/live.json` |
 | Platform probe | `docs/PLATFORM_PROBE.md` |
+| Demo video | `apps/site/public/caesura-demo.mp4`, recorded on the live site by `scripts/video/make-video.mts`; generated narration and conversation voices, a scripted Telegram, all labelled in the picture |
 
 ## Sources
 
