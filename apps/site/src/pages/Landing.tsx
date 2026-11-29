@@ -1,6 +1,9 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { HeroArt } from '../components/HeroArt'
 import { Mark } from '../components/Mark'
+import { PauseStrip } from '../components/PauseStrip'
+import { DecoRings, Ornament } from '../components/Deco'
 import { navigate } from '../App'
 import { facts } from '../facts'
 
@@ -23,6 +26,8 @@ function Card({ n, title, text, children, tilt }: { n: string; title: string; te
 
 export function Landing() {
   const reduce = !!useReducedMotion()
+  const vsRef = useRef<HTMLDivElement>(null)
+  const vsSeen = useInView(vsRef, { once: true, margin: '-80px' })
   const r = facts.replay
   const go = (e: React.MouseEvent, to: string) => { e.preventDefault(); navigate(to) }
   const ink = { stroke: 'currentColor', strokeWidth: 1.5, fill: 'none', strokeLinecap: 'round' as const }
@@ -30,7 +35,8 @@ export function Landing() {
     <>
       <section className="cover" id="issue" style={{ paddingTop: 0 }}>
         <div className="baseline-grid" aria-hidden="true" />
-        <div className="wrap" style={{ paddingTop: 'clamp(84px,11vw,140px)' }}>
+        <div className="wrap" style={{ paddingTop: 'clamp(84px,11vw,140px)', position: 'relative' }}>
+          <DecoRings />
           <div className="masthead mono"><span>CAESURA</span><span>The Pause Issue</span><span>No. 01</span><span>November 2026</span></div>
           <div className="grid">
             <div className="copy">
@@ -40,18 +46,26 @@ export function Landing() {
                 <a className="btn" href="/desk" onClick={(e) => go(e, '/desk')}>Watch the pause</a>
                 <a className="btn alt" href="/desk" onClick={(e) => go(e, '/desk')}>Open the desk</a>
               </div>
+              <div className="chips">
+                <div className="chip"><b>{r.midSpeechDisplayPct.baseline.toFixed(0)}% to {r.midSpeechDisplayPct.role.toFixed(0)}%</b><span>display time over speech</span></div>
+                <div className="chip"><b>{facts.tapsToReply} tap</b><span>card to sent reply</span></div>
+                <div className="chip"><b>{r.meetingHours} h</b><span>of real meetings</span></div>
+              </div>
             </div>
-            <div className="art" aria-hidden="false"><HeroArt /></div>
+            <div className="art"><HeroArt /></div>
           </div>
+          <PauseStrip />
         </div>
       </section>
 
       <section className="moment" id="moment">
         <div className="wrap">
           <div className="folio"><span className="label">01 / 07</span><span className="label">The moment</span></div>
+          <Ornament label="Tuesday, 11:40" />
           <div className="grid">
             <div style={{ gridColumn: 'span 8' }} className="moment-copy">
-              <motion.h2 {...rise(0, reduce)} style={{ marginBottom: 32 }}>Tuesday, 11:40, across a table.</motion.h2>
+              <motion.h2 {...rise(0, reduce)} style={{ marginBottom: 8 }}>Across a table.</motion.h2>
+              <p className="pull">Every message, mid sentence.</p>
               <div className="cols">
                 <p className="dropcap">Layla Haddad runs operations at a thirty person logistics company in Dubai. She is across a table from a supplier who is explaining next month's pallet rates. Her dispatch group on Telegram has sent twenty three messages in forty minutes.</p>
                 <p>Two of them need her: truck 4 is at the wrong gate, and customs have put a hold on a container. The other twenty one are lunch, photos and a driver who has arrived. On her glasses every one of them lights up the moment it lands, while the supplier is mid sentence. The supplier sees her eyes drift.</p>
@@ -94,8 +108,8 @@ export function Landing() {
           <svg viewBox="0 0 960 300" role="img" aria-label="Diagram: four microphones feed frames labelled self and other into a timeline, with a pause shown in lavender and a card appearing" style={{ marginTop: 40 }}>
             <g stroke="#F2F0EB" strokeWidth="1.5" fill="none">
               <rect x="20" y="100" width="120" height="100" rx="10" />
-              {[0, 1, 2, 3].map((i) => <circle key={i} cx={46 + (i % 2) * 48} cy={128 + Math.floor(i / 2) * 44} r="9" fill="#33F59A" fillOpacity=".25" stroke="#33F59A" />)}
-              <path d="M140 150H210" markerEnd="url(#a)" />
+              {[0, 1, 2, 3].map((i) => <g key={i}><circle className="pulse" cx={46 + (i % 2) * 48} cy={128 + Math.floor(i / 2) * 44} r="9" stroke="#33F59A" style={{ animationDelay: `${i * 0.35}s` }} /><circle cx={46 + (i % 2) * 48} cy={128 + Math.floor(i / 2) * 44} r="9" fill="#33F59A" fillOpacity=".3" stroke="#33F59A" /></g>)}
+              <path className="flow" d="M140 150H210" stroke="#33F59A" />
             </g>
             <g fontFamily="Departure Mono, monospace" fontSize="12" fill="#B8BBC4"><text x="20" y="90">4 mic array</text><text x="214" y="96">frames: self | other | unknown</text></g>
             {[[220, 40, 'other'], [270, 70, 'self'], [350, 56, 'other'], [412, 40, 'self']].map(([x, w, role], i) => (
@@ -115,10 +129,21 @@ export function Landing() {
         <div className="wrap">
           <div className="folio"><span className="label">04 / 07</span><span className="label">Measured</span></div>
           <h2 style={{ marginBottom: 40 }}>{r.meetingHours} hours of real meetings.</h2>
-          <div className="numerals">
-            <motion.div className="num" {...rise(0, reduce)}><b>{r.midSpeechSecondsPerHour.baseline.toFixed(0)} s</b>per hour with a message on your display while someone speaks, when each one shows on arrival. With CAESURA: {r.midSpeechSecondsPerHour.role.toFixed(1)} s. <a href="/proof" onClick={(e) => go(e, '/proof')}>See the table</a></motion.div>
-            <motion.div className="num" {...rise(1, reduce)}><b>{r.midSpeechDisplayPct.baseline.toFixed(0)}% / {r.midSpeechDisplayPct.role.toFixed(0)}%</b>of display time overlapping speech, show on arrival against CAESURA, on {r.meetings} AMI meetings. <a href="/proof" onClick={(e) => go(e, '/proof')}>Both directions, with the misses</a></motion.div>
-            <motion.div className="num" {...rise(2, reduce)}><b>{facts.tapsToReply} tap</b>from a card to a sent reply, then {facts.undoSeconds} s to stop it and {facts.retractSeconds} s to retract it. <a href="/judge" onClick={(e) => go(e, '/judge')}>Try it</a></motion.div>
+          <div className="measure">
+            <motion.div ref={vsRef} className="glass vs" {...rise(0, reduce)}>
+              <p className="label" style={{ margin: 0 }}>Share of display time overlapping anyone's speech</p>
+              {[['Show on arrival', r.midSpeechDisplayPct.baseline, 'a'], ['CAESURA', r.midSpeechDisplayPct.role, 'b']].map(([name, v, k]) => (
+                <div className="row" key={name as string}><span>{name}</span>
+                  <div className="track"><motion.div className={`fill ${k}`} initial={reduce ? false : { scaleX: 0 }} animate={vsSeen || reduce ? { scaleX: 1 } : undefined} transition={{ duration: 1.1, ease: 'easeOut' }} style={{ width: `${v}%` }} /></div>
+                  <b className="mono">{(v as number).toFixed(1)}%</b></div>
+              ))}
+              <p style={{ margin: '18px 0 0', fontSize: 14, color: 'var(--ink-soft)' }}>On {r.meetings} real meetings, each participant in turn as the wearer, with {r.messages.toLocaleString()} simulated messages. Both directions and the misses are on the <a href="/proof" onClick={(e) => go(e, '/proof')}>proof page</a>.</p>
+            </motion.div>
+            <motion.div {...rise(1, reduce)}>
+              <div className="bignum">{r.exposureReductionFactorRole}x</div>
+              <p style={{ fontSize: 20, maxWidth: '26ch' }}>less time with a message on your display while someone is speaking: {r.midSpeechSecondsPerHour.baseline.toFixed(0)} seconds an hour, down to {r.midSpeechSecondsPerHour.role.toFixed(1)}.</p>
+              <p className="label">{facts.tapsToReply} tap to reply, {facts.undoSeconds} s to stop it, {facts.retractSeconds} s to retract it. <a href="/judge" onClick={(e) => go(e, '/judge')}>Try it</a></p>
+            </motion.div>
           </div>
           <p className="label" style={{ marginTop: 32 }}>Wait time is the price: median {r.holdDelaySeconds.roleP50} s in dense meetings. Named senders and words always get through. Read the whole result, including what missed.</p>
         </div>
@@ -129,10 +154,10 @@ export function Landing() {
           <div className="folio"><span className="label">05 / 07</span><span className="label">What it will not do</span></div>
           <h2>Four refusals.</h2>
           <ul className="wont">
-            <li><strong>Never records.</strong> No audio is stored or sent, except the short reply you hold the ring to speak.</li>
-            <li><strong>Never transcribes the people around you.</strong> It hears who is speaking, not what is said.</li>
-            <li><strong>Never sends a read receipt for what you did not see.</strong> A held message stays unread.</li>
-            <li><strong>Never sends a reply you did not see.</strong> If the chat changed after the card appeared, the send is refused and the card is shown again.</li>
+            <li><svg viewBox="0 0 36 36" fill="none" stroke="#6C5FC0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="#15171C" strokeOpacity=".25" /><rect x="13" y="8" width="10" height="14" rx="5" /><path d="M9 18a9 9 0 0018 0M18 27v3M8 8l20 20" stroke="#C8402A" /></svg><div><strong>Never records.</strong> No audio is stored or sent, except the short reply you hold the ring to speak.</div></li>
+            <li><svg viewBox="0 0 36 36" fill="none" stroke="#6C5FC0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="#15171C" strokeOpacity=".25" /><path d="M8 12h20M8 18h12M8 24h16" /><path d="M6 6l24 24" stroke="#C8402A" /></svg><div><strong>Never transcribes the people around you.</strong> It hears who is speaking, not what is said.</div></li>
+            <li><svg viewBox="0 0 36 36" fill="none" stroke="#6C5FC0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="#15171C" strokeOpacity=".25" /><path d="M7 19l7 7 15-15M5 19l7 7" /><path d="M6 6l24 24" stroke="#C8402A" /></svg><div><strong>Never sends a read receipt for what you did not see.</strong> A held message stays unread.</div></li>
+            <li><svg viewBox="0 0 36 36" fill="none" stroke="#6C5FC0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="#15171C" strokeOpacity=".25" /><path d="M8 18l20-9-7 20-4-8z" /><path d="M6 6l24 24" stroke="#C8402A" /></svg><div><strong>Never sends a reply you did not see.</strong> If the chat changed after the card appeared, the send is refused and the card is shown again.</div></li>
           </ul>
         </div>
       </section>

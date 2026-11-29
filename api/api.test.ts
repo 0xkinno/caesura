@@ -153,3 +153,15 @@ describe('/api/health', () => {
     for (const c of b.checks) { expect(new Date(c.at).getTime()).toBeGreaterThan(0); expect(c.ms).toBeGreaterThanOrEqual(0) }
   })
 })
+
+describe('redis key namespace', () => {
+  it('prefixes every key so a shared database is safe', async () => {
+    const { RedisKv, KEY_PREFIX } = await import('./_lib/kv')
+    const seen: unknown[][] = []
+    vi.stubGlobal('fetch', vi.fn(async (_u: string, init: RequestInit) => { seen.push(JSON.parse(init.body as string)); return new Response(JSON.stringify({ result: 1 })) }))
+    const k = new RedisKv('https://x', 't')
+    await k.incr('stat:sent', 60); await k.get('stat:sent'); await k.set('snap:a', 'v', 10); await k.sadd('queue:S', 'id'); await k.srem('queue:S', 'id'); await k.del('snap:a')
+    for (const cmd of seen) expect(String(cmd[1]).startsWith(KEY_PREFIX)).toBe(true)
+    expect(seen.length).toBeGreaterThanOrEqual(7)
+  })
+})

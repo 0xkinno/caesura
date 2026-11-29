@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Nav } from './components/Nav'
+import { Backdrop } from './components/Backdrop'
 import { Landing } from './pages/Landing'
 import { Proof } from './pages/Proof'
 import { Judge } from './pages/Judge'
@@ -27,6 +28,7 @@ export function App() {
   return (
     <>
       <a href="#main" className="btn small" style={{ position: 'absolute', left: -999 }} onFocus={(e) => (e.currentTarget.style.left = '12px')} onBlur={(e) => (e.currentTarget.style.left = '-999px')}>Skip to content</a>
+      <Backdrop />
       <Nav path={p} />
       <main id="main">
         <Suspense fallback={<div className="wrap page"><p className="label">Loading</p></div>}>

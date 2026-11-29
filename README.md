@@ -10,9 +10,11 @@
 
 <p align="center"><b>Read and write your Telegram at a glance and hands-free, in the pauses of the conversation you are actually having.</b></p>
 
-CAESURA is an app for Even G2 glasses. It keeps your Telegram quiet while someone is talking to you, using the glasses microphone's own
-sense of who is speaking. When the conversation pauses it shows the one message that matters, with a reply already written, and one tap
-on the ring sends it from your own account.
+CAESURA is an app for Even G2 glasses that answers one question no phone can: **is this a good moment to show you something?**
+
+It keeps your Telegram quiet while someone is talking to you, using the glasses microphone's own sense of who is speaking. When the
+conversation pauses it shows the one message that matters, with a reply already written, and one tap on the ring sends it from your
+own account. The person across the table never sees you look away.
 
 | | |
 |---|---|
@@ -33,12 +35,18 @@ on the ring sends it from your own account.
 
 The top row is the product pages. The bottom row is real captures from the Even Hub simulator with a conversation played into its microphone. The voices are generated.
 
+## At a glance
+
+- **The idea.** A message should arrive in the breath of a conversation, not in the middle of a sentence. A *caesura* is that breath: the pause in a line of verse, the `//` mark in a score.
+- **The instrument.** Since SDK 0.0.14 the G2 microphone stream carries who is speaking (`self`, `other`, `unknown`). CAESURA uses that, plus loudness, to find real pauses without transcribing a word of anyone.
+- **The proof.** 97.4 hours of real meetings, a property-tested engine, a send that cannot go out against a chat that changed, and every miss published next to every win.
+
 ## The problem
 
 It is 11:40 on a Tuesday. Layla Haddad runs operations at a thirty person logistics company in Dubai and she is across a table from a
 supplier who is explaining next month's pallet rates. Her dispatch group on Telegram has sent twenty three messages in forty minutes.
-Two need her. The rest are lunch, photos and a driver who has arrived. On most glasses each one lights up in her eye the moment it lands,
-while the supplier is mid sentence, and the supplier sees her eyes drift.
+Two need her. The rest are lunch, photos and a driver who has arrived. On most glasses each one lights up in her eye the moment it
+lands, while the supplier is mid sentence, and the supplier sees her eyes drift.
 
 | What is true | Source |
 |---|---|
@@ -47,22 +55,26 @@ while the supplier is mid sentence, and the supplier sees her eyes drift.
 | A phone merely present lowers closeness and the quality of a face to face conversation | [Przybylski and Weinstein, 2013](https://journals.sagepub.com/doi/10.1177/0265407512453827) |
 | Being phubbed by a partner lowers satisfaction with the relationship | [Roberts and David, 2016](https://doi.org/10.1016/j.chb.2015.07.058) |
 
+### Why only a face-worn display can solve it
+
+| | A phone | Glasses with CAESURA |
+|---|---|---|
+| Knows someone is talking to you | No | Yes: the microphone sits at your face and labels who is speaking |
+| Can hold a message for the right second | Only by silencing everything | Yes: it holds, then releases one card in the pause |
+| Cost of a wrong guess | A buzz in your pocket | Text in your eye, in front of the person you are listening to |
+| Reply | Look down, unlock, type | One tap on the ring, or a short phrase |
+
 ## What CAESURA does
 
 1. **Holds** messages from the chats you choose while people talk. The display shows only a dim line, `//  3 held`. Nothing is marked read.
-2. **Shows one card in the pause**: who, which chat, the message, and a reply already written. If anyone speaks again, the card is gone within two audio windows and waits for the next pause.
+2. **Shows one card in the pause**: who, which chat, the message and a reply already written. If anyone speaks again, the card is hidden within two audio windows (60 ms) and waits for the next pause.
 3. **One tap sends.** The reply goes from your own Telegram account, threaded to the message. A 4 second local undo, then a 60 second real retract (delete for everyone).
-4. **Always lets through** the senders and words you name, as a one line pip, never a card.
+4. **Always lets through** the senders and words you name, as a one line pip, never a card. Pips are rate limited to one every 8 seconds.
+5. **Catches you up** when the conversation ends (8 seconds of silence): "While you talked: 23 messages, 2 need you", best first.
 
-If the chat changed after the card appeared (a new message, an edit, a delete), the send is refused and the card is shown again with what changed.
-
-## Explore it in 2 minutes
-
-Open the [desk](https://caesura-kohl.vercel.app/desk), press **Play the recorded run**, then press **Tap** when the card appears. Press **A new message arrives before you tap** to watch the refusal.
+Reply options are three at most: a short draft written for someone mid-conversation (OpenRouter), a quick reply chosen by message type, and "In a meeting, back to you at 12:30" from your calendar. The last two need no model, so a card always has a reply. Long press records a short spoken reply (speech to text, at most 8 seconds, shown and confirmed with a tap).
 
 ## How it works
-
-The glasses tell an app, frame by frame, whether the wearer or someone else is speaking (`AudioEvent.speakerRole`, SDK 0.0.14). CAESURA listens to that and to loudness, never to words. Only loudness, a crossing rate and the speaker label are kept for 30 ms, in memory.
 
 ```mermaid
 flowchart LR
@@ -95,7 +107,12 @@ flowchart LR
   HOLD -. "counts on exit" .-> WN
 ```
 
-The engine is a pure function, `step(state, window)`, with no clock and no I/O. The same code runs on the glasses, in the desk, in tests, in the property tests and in the replay on real meetings. The pause rule is a silence of 1.2 to 2.4 seconds (adapted to the conversation from the turn gaps it hears, anchored on the 200 ms universal gap) after an exchange, subject to a budget of one card per pause and three per ten minutes.
+**The turn-taking engine** is a pure function, `step(state, window)`, with no clock and no I/O, so the same code runs on the glasses, in the desk, in tests, in the property tests and in the replay on real meetings. In plain terms:
+
+1. Audio is cut into 30 ms windows. Only loudness, zero-crossing rate and the host's speaker label survive; the samples are dropped.
+2. A slow noise-floor follower decides what counts as voiced. Three voiced windows open a speech segment, 200 ms of silence closes it.
+3. A conversation is two or more segments and three seconds of speech within thirty seconds (or a calendar event, or "hold everything").
+4. A pause opens when silence reaches 2.5 times the 75th percentile of this conversation's turn gaps, clamped to 1.2 to 2.4 s, **and** the last turn completed an exchange, **and** the budget allows (one card per pause, three per ten minutes). With unknown speaker labels the exchange rule is skipped and 300 ms is added.
 
 The glasses frame, three containers, every string measured with the firmware font model:
 
@@ -112,7 +129,7 @@ The glasses frame, three containers, every string measured with the firmware fon
 +--------------------------------------------------------------+
 ```
 
-## The moment
+### The moment
 
 ```mermaid
 sequenceDiagram
@@ -140,27 +157,45 @@ sequenceDiagram
   E->>H: hide the card
 ```
 
+## Design decisions, and what we rejected
+
+| Decision | Why | Rejected |
+|---|---|---|
+| Decide the *moment*, not the volume | Muting loses the two messages that matter and has to be remembered | Do-not-disturb schedules |
+| Listen to who, never what | No transcript of other people ever exists, so there is nothing to leak | On-device transcription of the room |
+| Run Telegram inside the WebView (MTProto over WSS) | No message server exists to breach or subpoena | A bot relay on our server |
+| Bind every send to a digest of the chat state on screen | A new message, an edit or a delete after the card refuses the send and re-renders it | Send whatever is on screen |
+| Two voiced windows (60 ms) before hiding a card | Tapping the glasses makes a click the microphone hears; one window of it must not hide your own screen | Hide on the first window |
+| Read receipts only for a card you saw for over a second | A held message must stay honestly unread | Mark read on arrival |
+| One card per pause, three per ten minutes | An interruption budget keeps the display calm in a busy room | Show everything that is waiting |
+| Publish the misses | A claim you cannot break is not a claim | Report only the best run |
+
 ## Even Hub specifically
 
-Every API with file and line, generated from the source: [`docs/SDK_SURFACE.md`](docs/SDK_SURFACE.md). Newest features used: `speakerRole` and `direction` (0.0.14), long press (0.0.14), the contextual menu (0.0.14), per container brightness (0.0.14), page validation, Widgets and `notify` (App 2.5.0).
+Every API with file and line, generated from the source: [`docs/SDK_SURFACE.md`](docs/SDK_SURFACE.md). Newest features used: `speakerRole` and `direction` (0.0.14), long press (0.0.14), the contextual menu (0.0.14), per container brightness (0.0.14), page validation, Widgets and `notify` (App 2.5.0). The package builds with the official CLI (`caesura.ehpk`).
 
-Not used, so not claimed: head motion (the simulator has no IMU), images, location. `setBackgroundState` is documented but not exported by the published SDK, so the host contract is implemented directly ([`docs/FRICTION.md`](docs/FRICTION.md)).
+Not used, so not claimed: head motion (the simulator has no IMU), images, location. `setBackgroundState` is documented but not exported by the published SDK, so the host contract is implemented directly. Every platform flaw found has a reproduction in [`docs/FRICTION.md`](docs/FRICTION.md).
 
 ## Telegram specifically
 
-Your own account, in the WebView, over MTProto: messages go from Telegram to your phone and never through a server of ours. Replies are threaded to the message. A held message is not marked read; a read receipt is sent only for a card you actually saw for over a second. Updates from chats you did not select are dropped before they are read. The reply can be retracted for everyone within 60 seconds (the recipient may already have a push notification).
+Your own account, in the WebView, over MTProto: messages go from Telegram to your phone and never through a server of ours. Replies are threaded to the message. A held message is not marked read; a read receipt goes out only for a card you actually saw. Updates from chats you did not select are dropped before they are read. The reply can be retracted for everyone within 60 seconds (the recipient may already have a push notification). An optional away note answers a chat that waited too long: opt in per chat, once per chat per conversation, five a day, always on the audit log.
 
-## What it will not do
+## Safety model
 
-- Record. No audio is stored or sent, except the short reply you hold the ring to speak. `packages/core/src/lull/frames.ts` keeps loudness, crossing rate and a label.
-- Transcribe the people around you. Only your own held-to-speak reply goes to speech to text (`api/stt.ts`).
-- Send a read receipt for something you did not see (`apps/glasses/src/controller.ts`, `markSeen`).
-- Send a reply you did not see (`packages/core/src/reply/binding.ts`, `flow.ts`).
-- Let a model put a link, mention, phone number, address, amount or a claim of action into a draft (`packages/core/src/reply/filter.ts`).
+| Guarantee | Mechanism | Code | Test |
+|---|---|---|---|
+| Nothing held appears while someone speaks (except a named sender or word, as a pip) | Release only inside a pause; hide in two windows | `packages/core/src/lull/engine.ts` | property tests 1 and 2, 1,000 runs each |
+| A reply is never sent against a chat that changed | sha256 digest of the view, rechecked at send | `packages/core/src/reply/binding.ts`, `flow.ts` | rows 1, 2, 11 |
+| An unknown send outcome is never retried | `Unknown: check Telegram`, no automatic retry | `flow.ts` | row 3, on the real adapter |
+| A model cannot put a link, mention, number, address, amount or claim in a draft | Filter on the phone and on the server | `reply/filter.ts`, `api/draft.ts` | rows 4 and 5 |
+| No recording, no transcript of others | Windows keep loudness, crossing rate and a label | `lull/frames.ts` | `engine.test.ts` |
+| Read receipts only for what you saw | Dwell timer, then `markRead` up to that id | `controller.ts` | controller tests |
+| Glasses off means nothing rendered, queue kept | `isWearing` | `controller.ts` | row 8 |
+| No microphone means a labelled timer mode | Cards every 10 minutes, said on screen | `controller.ts` | row 7 |
 
 ## Measured
 
-97.4 hours of real meetings (AMI Meeting Corpus, 170 meetings), each participant in turn as the wearer, 13,521 simulated messages at the scenario rate. Full method, the questions fixed before the data was looked at, and every deviation: [`docs/FINDINGS.md`](docs/FINDINGS.md). Numbers: [`docs/FACTS.json`](docs/FACTS.json).
+97.4 hours of real meetings (AMI Meeting Corpus, 170 meetings), each participant in turn as the wearer, 13,521 simulated messages at the scenario rate. The method, the questions fixed before the data was looked at, and every deviation: [`docs/FINDINGS.md`](docs/FINDINGS.md). Numbers: [`docs/FACTS.json`](docs/FACTS.json).
 
 | Policy | Share of display time overlapping speech | Seconds per hour |
 |---|---|---|
@@ -170,39 +205,39 @@ Your own account, in the WebView, over MTProto: messages go from Telegram to you
 | CAESURA, 25% noisy labels | 10.8% | |
 | CAESURA, loudness only | 10.0% | 3.0 |
 
+That is about 53 times less time with a message in your eye while someone speaks.
+
 **Misses, published.** Loudness alone came in at 10.02%, just over our own 10% bar, so we do not claim it passes. Speaker labels did **not** lower the rate (+1.0 points); they cut the number of cards from 14.0 to 10.0 per hour. Only 23% of released cards kept the screen for a full four seconds. 80% of silences over three seconds with something waiting got no card, by design of the budget. Median wait is 339 seconds, 90th percentile 1,405, in dense meetings. The real audio front end on six generated conversations: precision 1.00, recall 0.89, median onset 44 ms.
 
-The first full run exposed a real bug (continuous speech treated as a stuck noise floor), which we fixed and whose evidence we kept. Three earlier runs sit in `docs/results/`.
+The first full run exposed a real bug (continuous speech treated as a stuck noise floor); we fixed it and kept the evidence. Three earlier runs sit in `docs/results/`.
 
 ## Break it yourself
 
-On the [desk](https://caesura-kohl.vercel.app/desk): a new message before the tap, a prompt injection, speech resumes, a slow link, dropped speaker labels. The twelve conditions and where each is tested: [`docs/PROOF.md`](docs/PROOF.md).
+On the [desk](https://caesura-kohl.vercel.app/desk): press **Play the recorded run**, then **Tap** when the card appears. Then try a new message before the tap, a prompt injection, speech resuming, a slow link, dropped speaker labels. The twelve conditions and where each is tested: [`docs/PROOF.md`](docs/PROOF.md). To check the Telegram claim yourself, log in at [`/setup`](https://caesura-kohl.vercel.app/setup) and watch the network panel: only Telegram hosts carry your messages.
 
-## Live, substitute, designed
+## Status board
 
 | Part | Status |
 |---|---|
 | Turn-taking, hold, send binding, undo, retract | Live and tested (175 tests, property tests at 1,000 runs) |
 | Drafts (OpenRouter, Llama 3.3 70B), speech to text (Groq Whisper) | Live: measured round trips in `docs/results/live.json` |
-| Telegram account adapter | Built, contract tested against a fake client. Not yet logged in to a real account (no `api_id` yet) |
-| Telegram in the demo and desk | Substitute: a scripted Telegram, labelled as such |
-| Speaker labels | Replay only. The simulator always reports `unknown` |
+| Telegram account adapter | Built and contract tested against a fake client; real login is the next run (see `docs/EVIDENCE.md`) |
+| Telegram in the demo and desk | Scripted stand-in, labelled as such |
+| Speaker labels | Replay only: the simulator always reports `unknown` |
 | Widgets and `notify` | Built and contract tested, not observed on glasses |
-| Persistent counters | Wired to Redis. The deployment is on the in-memory fallback until Redis is attached |
+| Persistent counters | Wired to Redis, namespaced `caesura:`; in-memory fallback until attached |
 
-## Privacy and safety
+## Repository map
 
-No audio is stored or sent (except your held-to-speak reply, forwarded to speech to text and dropped). No transcript of anyone else exists. Message content never reaches our server; only the single message being answered and up to three earlier lines go to the drafting model, only when a card is about to show. Read receipts are not sent while a message is held. The Telegram session lives in the app's own storage. `api_id` and `api_hash` identify the app to Telegram as in every Telegram client; they do not grant account access, which needs your own login code.
-
-## Judging criteria map
-
-| Criterion | Weight | Where to look |
-|---|---|---|
-| Usefulness on G2: "Solves a real everyday moment, works at a glance and hands-free" | 30% | The cover, the moment above, `/desk` |
-| Read and write: "Acting is fast: a short phrase, one tap or the ring, with smart defaults or AI drafts instead of long dictation" | 25% | One tap from card to send, drafts, hold to speak, 4 s undo, 60 s retract |
-| Technical execution | 20% | `packages/core`, `docs/PROOF.md`, `docs/SDK_SURFACE.md` |
-| UX for display and voice: "Clear on a 576 x 288 monochrome display, natural by voice" | 15% | `docs/sim/`, the frame above, `docs/DESIGN.md` |
-| Business potential and safety | 10% | Privacy section, `docs/FINDINGS.md` |
+```
+packages/core    pure TypeScript: lull engine, hold queue, priority, reply binding and flow, filter, replay
+apps/glasses     the Even Hub plugin: bridge (real and desk), HUD, controller, Telegram adapter, phone UI
+apps/site        landing, /desk, /proof, /judge, /setup (React, Framer Motion)
+api              Vercel functions: draft, stt, calendar, health, stats, widget, notify
+scripts          replay, facts, proof, probes, captures, quality gates
+docs             FINDINGS, PROOF, EVIDENCE, SDK_SURFACE, PLATFORM_PROBE, FRICTION, DESIGN, results
+data/ami         170 meeting speaker-turn files with attribution
+```
 
 ## Run it
 
@@ -214,7 +249,17 @@ pnpm proof       # regenerates docs/FACTS.json and docs/PROOF.md from the 170 me
 pnpm build:all   # site at / and the glasses app at /g/
 ```
 
-Environment variables (Vercel): `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `GROQ_API_KEY`, `GROQ_STT_MODEL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `CAESURA_BINDING_SECRET`, `PUBLIC_ORIGIN`. Build time: `VITE_TG_API_ID`, `VITE_TG_API_HASH` (from my.telegram.org, API development tools).
+Environment variables (Vercel): `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `GROQ_API_KEY`, `GROQ_STT_MODEL`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` and `KV_REST_API_TOKEN`), `CAESURA_BINDING_SECRET`, `PUBLIC_ORIGIN`. Build time: `VITE_TG_API_ID`, `VITE_TG_API_HASH` (from my.telegram.org, "API development tools"; they identify the app to Telegram, as in every Telegram client, and grant no account access).
+
+## Judging criteria map
+
+| Criterion | Weight | Where to look |
+|---|---|---|
+| Usefulness on G2: "Solves a real everyday moment, works at a glance and hands-free" | 30% | The cover, the moment above, `/desk` |
+| Read and write: "Acting is fast: a short phrase, one tap or the ring, with smart defaults or AI drafts instead of long dictation" | 25% | One tap from card to send, drafts, hold to speak, 4 s undo, 60 s retract |
+| Technical execution | 20% | `packages/core`, `docs/PROOF.md`, `docs/SDK_SURFACE.md` |
+| UX for display and voice: "Clear on a 576 x 288 monochrome display, natural by voice" | 15% | `docs/sim/`, the frame above, `docs/DESIGN.md` |
+| Business potential and safety | 10% | Safety model above, `docs/FINDINGS.md` |
 
 ## Docs
 
@@ -222,6 +267,6 @@ Environment variables (Vercel): `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `GROQ_
 
 ## Built during Heads Up
 
-What existed before the event: nothing. API feature requests (5) are in [SUBMISSION_DORAHACKS.md](SUBMISSION_DORAHACKS.md).
+What existed before the event: nothing. Five API feature requests are in [SUBMISSION_DORAHACKS.md](SUBMISSION_DORAHACKS.md).
 
 Credits and licences. Code: MIT. Fonts: Gambetta and Satoshi (Indian Type Foundry, Fontshare licence), Departure Mono (SIL Open Font Licence 1.1). Meeting data: AMI Meeting Corpus (CC BY 4.0) via the BUT Speech@FIT diarization setup (Apache 2.0). Demo voices: Piper (generated). Even Hub SDK, simulator and CLI by Even Realities.

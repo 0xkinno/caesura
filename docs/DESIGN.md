@@ -62,3 +62,22 @@ shows the final state.
 
 WCAG 2.2 AA, no horizontal scroll at 375 px, no overlapping boxes, zero console errors, two logged design passes from
 captures before the video (`design-changes-1.md`, `design-changes-2.md`).
+
+## Version 2: depth, colour and motion
+
+Pass 3 raised the page from flat paper to layered paper. The tokens above stand; these were added.
+
+| Token | Value | One role |
+|---|---|---|
+| `paper-hi` | `#FBF9F4` | top of every raised surface (cards, glass panels) |
+| `sand` | `#E8DDC6` | warm field under the page, never text |
+| `lull-deep` | `#6C5FC0` | the strong end of the silence colour: playhead, folios, the gradient numeral |
+| `ph-deep` | `#0B9A5A` | the readable phosphor on light backgrounds (graph strokes, release marks) |
+| `ember` | `#F2A65A` | the third card's glow only |
+
+- **Backdrop.** Three blurred fields (lavender for silence, phosphor for the glasses, sand for warmth) drift slowly behind a dot grid that fades out by mid page. Fixed, behind content, ignored by assistive technology.
+- **Surfaces.** Raised cards use a paper-hi to paper-deep gradient, a hairline ink edge, an inner highlight and a long soft shadow. Glass panels add a 10 px backdrop blur.
+- **Cover.** The empty left side holds concentric silence rings and a ruler; the right side holds the scene (glasses, sound wave that stops, reply card floating, the ring with a tap ripple), which moves a few pixels against the scroll. Under both, the pause strip draws the whole idea: two voices, the pause, one card, an empty display everywhere else.
+- **Measured.** A before and after bar pair and one large gradient numeral replace three plain figures.
+- **Motion rules.** Triggers observe a container with area, never a zero-width element. Everything respects `prefers-reduced-motion`.
+- **Found by looking at captures, not by the automated checks:** the hero drawing had dropped out of the first screen (grid placement), a decorative mark crossed the headline, a gradient stroke on vertical lines drew nothing, and scroll-triggered bars that start at zero width never started.

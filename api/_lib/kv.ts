@@ -34,10 +34,14 @@ export class MemoryKv implements Kv {
   async srem(k: string, member: string) { this.s.get(k)?.delete(member) }
 }
 
+/** Every key is namespaced, so CAESURA can share a Redis database with other projects without touching their keys. */
+export const KEY_PREFIX = 'caesura:'
+
 export class RedisKv implements Kv {
   readonly kind = 'redis' as const
   constructor(private url: string, private token: string) {}
-  private async cmd(...args: (string | number)[]): Promise<unknown> {
+  private async cmd(...raw: (string | number)[]): Promise<unknown> {
+    const args = raw.map((a, i) => (i === 1 && typeof a === 'string' ? KEY_PREFIX + a : a))
     const r = await fetch(this.url, { method: 'POST', headers: { authorization: `Bearer ${this.token}`, 'content-type': 'application/json' }, body: JSON.stringify(args) })
     if (!r.ok) throw new Error(`redis ${r.status}`)
     return ((await r.json()) as { result: unknown }).result
