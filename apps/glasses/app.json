@@ -10,7 +10,19 @@
     {
       "name": "network",
       "desc": "Connects to your Telegram account and to the CAESURA drafting and speech services.",
-      "whitelist": ["https://caesura.example"]
+      "whitelist": [
+        "https://caesura-kohl.vercel.app",
+        "https://pluto.web.telegram.org",
+        "wss://pluto.web.telegram.org",
+        "https://venus.web.telegram.org",
+        "wss://venus.web.telegram.org",
+        "https://aurora.web.telegram.org",
+        "wss://aurora.web.telegram.org",
+        "https://vesta.web.telegram.org",
+        "wss://vesta.web.telegram.org",
+        "https://flora.web.telegram.org",
+        "wss://flora.web.telegram.org"
+      ]
     },
     {
       "name": "g2-microphone",
@@ -21,5 +33,7 @@
       "desc": "Battery saver mode uses the phone microphone for the same loudness check."
     }
   ],
-  "supported_languages": ["en"]
+  "supported_languages": [
+    "en"
+  ]
 }

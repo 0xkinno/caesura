@@ -1,4 +1,4 @@
-import { bindingKey, clientIp, getKv, header, preflight, rateLimit, type Req, type Res } from './_lib/http'
+import { bindingKey, clientIp, getKv, header, preflight, rateLimit, type Req, type Res } from './_lib/http.js'
 
 export const config = { runtime: 'nodejs' }
 const TTL = 24 * 3600

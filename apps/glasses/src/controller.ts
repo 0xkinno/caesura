@@ -161,7 +161,13 @@ export class Controller {
     if (this.started) return
     this.started = true
     const s = await this.settings.load()
-    this.applySettings(s)
+    if (!s.bindingCode) {
+      // the Widget finds this plugin's snapshot through a random code kept in SDK storage
+      const code = (this.d.random ?? (() => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`))() + Math.random().toString(36).slice(2, 8)
+      this.settings.update({ bindingCode: code })
+    }
+    void this.bridge.setStorage('caesura.binding', this.settings.value.bindingCode)
+    this.applySettings(this.settings.value)
     this.settings.subscribe((n) => this.applySettings(n))
     registerBackgroundState('caesura', () => this.exportState(), (saved) => this.restoreState(saved))
     await this.hud.start([...MENU])

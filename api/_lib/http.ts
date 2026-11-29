@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto'
-import { getKv, type Kv } from './kv'
+import { getKv, type Kv } from './kv.js'
 
 export interface Req { method?: string; headers: Record<string, string | string[] | undefined>; body?: unknown; query?: Record<string, string | string[] | undefined> }
 export interface Res {

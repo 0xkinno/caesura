@@ -1,4 +1,4 @@
-import { getKv, preflight, type Req, type Res } from './_lib/http'
+import { getKv, preflight, type Req, type Res } from './_lib/http.js'
 
 export const config = { runtime: 'nodejs' }
 

@@ -1,6 +1,6 @@
-import { filterDraft } from '../packages/core/src/reply/filter'
-import { draftPrompt } from '../packages/core/src/reply/options'
-import { clientIp, getKv, preflight, rateLimit, underDailyCap, type Req, type Res } from './_lib/http'
+import { filterDraft } from '../packages/core/src/reply/filter.js'
+import { draftPrompt } from '../packages/core/src/reply/options.js'
+import { clientIp, getKv, preflight, rateLimit, underDailyCap, type Req, type Res } from './_lib/http.js'
 
 export const config = { runtime: 'nodejs' }
 

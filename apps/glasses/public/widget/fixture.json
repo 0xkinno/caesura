@@ -1,0 +1,14 @@
+{
+  "config": {
+    "binding": "preview"
+  },
+  "response": {
+    "count": "// 2 unanswered",
+    "names": "Omar, Sam",
+    "l1": "Omar: Truck 4 wrong gate",
+    "l2": "Sam: Driver 9 stuck",
+    "l3": "",
+    "l4": "",
+    "l5": ""
+  }
+}

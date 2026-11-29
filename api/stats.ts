@@ -1,4 +1,4 @@
-import { clientIp, getKv, preflight, rateLimit, type Req, type Res } from './_lib/http'
+import { clientIp, getKv, preflight, rateLimit, type Req, type Res } from './_lib/http.js'
 
 export const config = { runtime: 'nodejs' }
 export const COUNTERS = ['held', 'released', 'collapsed', 'sent', 'refused', 'retracted', 'drafts', 'stt'] as const

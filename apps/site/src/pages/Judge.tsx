@@ -46,7 +46,7 @@ export function Judge() {
 
       <h2 style={{ fontSize: 'clamp(26px,3vw,40px)', margin: '48px 0 8px' }}>Your own account, and the glasses app</h2>
       <p><a href="/setup" onClick={(e) => go(e, '/setup')}>Connect your Telegram</a> in the browser; the session stays in your browser storage, and the network panel shows only Telegram hosts. The glasses app runs in the simulator:</p>
-      <pre>npx @evenrealities/evenhub-simulator https://caesura.vercel.app/g/</pre>
+      <pre>npx @evenrealities/evenhub-simulator https://caesura-kohl.vercel.app/g/</pre>
     </div>
   )
 }

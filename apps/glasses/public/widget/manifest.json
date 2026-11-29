@@ -1,0 +1,78 @@
+{
+  "layout": "layout.json",
+  "config": {
+    "binding": {
+      "type": "string",
+      "source": {
+        "localStorage": "caesura.binding"
+      },
+      "required": true
+    }
+  },
+  "interval": {
+    "seconds": 300
+  },
+  "data": {
+    "interval": 300,
+    "endpoint": "https://caesura-kohl.vercel.app/api/widget",
+    "request": {
+      "method": "GET",
+      "url": "https://caesura-kohl.vercel.app/api/widget",
+      "query": {
+        "binding": {
+          "from": "config.binding"
+        }
+      }
+    },
+    "responseMap": {
+      "count": "$.count",
+      "names": "$.names",
+      "l1": "$.l1",
+      "l2": "$.l2",
+      "l3": "$.l3",
+      "l4": "$.l4",
+      "l5": "$.l5"
+    }
+  },
+  "notify": {
+    "interval": 60,
+    "endpoint": "https://caesura-kohl.vercel.app/api/notify"
+  },
+  "defaultData": {
+    "config": {
+      "binding": "preview"
+    },
+    "response": {
+      "count": "// 2 unanswered",
+      "names": "Omar, Sam",
+      "l1": "Omar: Truck 4 wrong gate",
+      "l2": "Sam: Driver 9 stuck",
+      "l3": "",
+      "l4": "",
+      "l5": ""
+    }
+  },
+  "bindings": {
+    "count": {
+      "from": "data.count"
+    },
+    "names": {
+      "from": "data.names"
+    },
+    "l1": {
+      "from": "data.l1"
+    },
+    "l2": {
+      "from": "data.l2"
+    },
+    "l3": {
+      "from": "data.l3"
+    },
+    "l4": {
+      "from": "data.l4"
+    },
+    "l5": {
+      "from": "data.l5"
+    }
+  }
+}

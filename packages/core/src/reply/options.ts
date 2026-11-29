@@ -1,5 +1,5 @@
-import { classify, type MessageKind } from '../hold/priority'
-import { filterDraft, type FilterReason } from './filter'
+import { classify, type MessageKind } from '../hold/priority.js'
+import { filterDraft, type FilterReason } from './filter.js'
 
 export type OptionSource = 'draft' | 'quick' | 'meeting'
 export interface ReplyOption {

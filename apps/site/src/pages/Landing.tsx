@@ -147,7 +147,7 @@ export function Landing() {
             <li>Press <em>A new message arrives before you tap</em> and watch the send refuse and the card change.</li>
           </ol>
           <p>With the simulator:</p>
-          <pre>npx @evenrealities/evenhub-simulator https://caesura.vercel.app/g/</pre>
+          <pre>npx @evenrealities/evenhub-simulator https://caesura-kohl.vercel.app/g/</pre>
         </div>
       </section>
 
