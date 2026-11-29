@@ -1,0 +1,130 @@
+import type { Role } from '@caesura/core'
+import { TestBridge } from './test-bridge'
+import type { DeviceState, HubEvent } from './types'
+
+/**
+ * The browser fake of the host. It records and mirrors every container write so /desk can draw the same 576 x 288
+ * frame the glasses show, accepts ring buttons, and turns a microphone or a clip into 16 kHz frames. The same
+ * controller runs on this bridge and on the real one, which is what makes /desk a judge door without glasses.
+ */
+export class DeskBridge extends TestBridge {
+  override readonly kind = 'desk' as unknown as 'test'
+  private mic: DeskMic | null = null
+
+  constructor() {
+    super()
+    try { this.storage = new Map(Object.entries(JSON.parse(localStorage.getItem('caesura.desk') ?? '{}') as Record<string, string>)) } catch { /* private window */ }
+  }
+  override async setStorage(k: string, v: string) {
+    const ok = await super.setStorage(k, v)
+    try { localStorage.setItem('caesura.desk', JSON.stringify(Object.fromEntries(this.storage))) } catch { /* ignore */ }
+    return ok
+  }
+  override async audioControl(on: boolean, source: 'glasses' | 'phone') {
+    if (!on) { this.mic?.stop(); this.audioOn = false; return true }
+    if (this.audioDenied) return false
+    try {
+      this.mic = this.mic ?? new DeskMic((pcm, role) => this.emit({ kind: 'audio', pcm, role, direction: null, source }))
+      await this.mic.startMicrophone()
+      this.audioOn = true
+      this.audioSource = source
+      return true
+    } catch {
+      return false
+    }
+  }
+  /** Play a decoded clip through the engine in real time, with a role per 100 ms frame. */
+  async playClip(samples16k: Float32Array, roleAt: (ms: number) => Role, onProgress?: (ms: number) => void): Promise<void> {
+    this.mic = this.mic ?? new DeskMic((pcm, role) => this.emit({ kind: 'audio', pcm, role, direction: null, source: 'glasses' }))
+    await this.mic.playSamples(samples16k, roleAt, onProgress)
+  }
+  stopClip() { this.mic?.stopPlayback() }
+  /** Feed frames at once (the recorded run uses this at its own speed). */
+  pushFrame(pcm: Uint8Array, role: Role) { this.emit({ kind: 'audio', pcm, role, direction: null, source: 'glasses' }) }
+  setWearing(w: boolean) { this.setDevice({ isWearing: w } as Partial<DeviceState>) }
+  press(e: HubEvent) { this.emit(e) }
+}
+
+const WORKLET = `
+class Down extends AudioWorkletProcessor {
+  constructor(){ super(); this.ratio = sampleRate / 16000; this.pos = 0; this.acc = 0; this.n = 0; this.buf = new Int16Array(1600); this.i = 0 }
+  process(inputs){
+    const ch = inputs[0] && inputs[0][0]; if(!ch) return true
+    for (let k = 0; k < ch.length; k++) {
+      this.acc += ch[k]; this.n++
+      this.pos += 1
+      if (this.pos >= this.ratio) {
+        this.pos -= this.ratio
+        const v = Math.max(-1, Math.min(1, this.acc / this.n)); this.acc = 0; this.n = 0
+        this.buf[this.i++] = Math.round(v * 32767)
+        if (this.i === 1600) { const out = this.buf.slice(); this.port.postMessage(out.buffer, [out.buffer]); this.i = 0 }
+      }
+    }
+    return true
+  }
+}
+registerProcessor('caesura-down', Down)
+`
+
+export class DeskMic {
+  private ctx: AudioContext | null = null
+  private stream: MediaStream | null = null
+  private node: AudioWorkletNode | null = null
+  private timer: ReturnType<typeof setInterval> | null = null
+  constructor(private readonly onFrame: (pcm: Uint8Array, role: Role) => void) {}
+
+  async startMicrophone() {
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+    this.ctx = new AudioContext()
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }))
+    await this.ctx.audioWorklet.addModule(url)
+    const src = this.ctx.createMediaStreamSource(this.stream)
+    this.node = new AudioWorkletNode(this.ctx, 'caesura-down')
+    this.node.port.onmessage = (e: MessageEvent<ArrayBuffer>) => {
+      const i16 = new Int16Array(e.data)
+      this.onFrame(new Uint8Array(i16.buffer), 'unknown')
+    }
+    src.connect(this.node)
+  }
+  stop() {
+    this.node?.disconnect()
+    this.stream?.getTracks().forEach((t) => t.stop())
+    void this.ctx?.close()
+    this.node = null; this.stream = null; this.ctx = null
+  }
+
+  playSamples(samples: Float32Array, roleAt: (ms: number) => Role, onProgress?: (ms: number) => void): Promise<void> {
+    this.stopPlayback()
+    return new Promise((resolve) => {
+      let i = 0
+      const t0 = performance.now()
+      this.timer = setInterval(() => {
+        // keep to real time even if the tab was throttled
+        const target = Math.floor(((performance.now() - t0) / 1000) * 16_000 / 1600)
+        while (i <= target && i * 1600 < samples.length) {
+          const slice = samples.subarray(i * 1600, i * 1600 + 1600)
+          const pcm = new Int16Array(1600)
+          for (let k = 0; k < slice.length; k++) pcm[k] = Math.round(Math.max(-1, Math.min(1, slice[k] ?? 0)) * 32767)
+          this.onFrame(new Uint8Array(pcm.buffer), roleAt(i * 100))
+          i++
+        }
+        onProgress?.(i * 100)
+        if (i * 1600 >= samples.length) { this.stopPlayback(); resolve() }
+      }, 50)
+    })
+  }
+  stopPlayback() { if (this.timer) clearInterval(this.timer); this.timer = null }
+}
+
+/** Decode any audio file to mono 16 kHz floats in the browser. */
+export async function decodeTo16k(buf: ArrayBuffer): Promise<Float32Array> {
+  const ctx = new AudioContext()
+  const decoded = await ctx.decodeAudioData(buf.slice(0))
+  await ctx.close()
+  const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16_000), 16_000)
+  const src = off.createBufferSource()
+  src.buffer = decoded
+  src.connect(off.destination)
+  src.start()
+  return (await off.startRendering()).getChannelData(0)
+}

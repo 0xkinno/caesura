@@ -12,8 +12,8 @@ Tick each task the moment it is done.
 - [ ] 0.7 Deploy an empty Vercel project at its final URL with `/api/health`; add the reachability script
 
 ### Phase 1. Platform probe (G5)
-- [ ] 1.1 Scaffold `apps/glasses` from `evenhub-templates/minimal`; SDK 0.0.16; simulator 0.9.5 runs it
-- [ ] 1.2 `probe.ts` (Section 9); run in the simulator; record speakerRole, direction, frame size/rate, long press, eventSource, background API presence
+- [x] 1.1 Scaffold `apps/glasses` from `evenhub-templates/minimal`; SDK 0.0.16; simulator 0.9.5 runs it
+- [x] 1.2 `probe.ts` (Section 9); run in the simulator; record speakerRole, direction, frame size/rate, long press, eventSource, background API presence
 - [ ] 1.3 WSS to Telegram from the simulator WebView and (if Kinnoski can scan a QR) from the Even app; decide account path vs bot fallback; write `docs/PLATFORM_PROBE.md` and `docs/FINDINGS.md`
 - [ ] 1.4 One real `/api/draft` and `/api/stt` call; record latency and cost
 
@@ -23,7 +23,7 @@ Tick each task the moment it is done.
 - [x] 2.3 fast-check properties 1 to 6 (10.3), 1,000+ runs each
 - [x] 2.4 `hold/` queue, merge, break-through, budget; `priority.ts` with explained parts
 - [x] 2.5 `reply/` options, model-output filter, binding digest, `checkSend`; tests incl. obedient attacker
-- [ ] 2.6 AMI fetch script; pre-register questions in `docs/FINDINGS.md`; commit; then `ami-replay.ts`; `facts.ts` writes `docs/FACTS.json`
+- [x] 2.6 AMI fetch script; pre-register questions in `docs/FINDINGS.md`; commit; then `ami-replay.ts`; `facts.ts` writes `docs/FACTS.json`
 
 ### Phase 3. The glasses app
 - [ ] 3.1 Bridge adapter (real + DeskBridge), PacedWriter, 3-container page, pretext measurement
@@ -60,7 +60,7 @@ Tick each task the moment it is done.
 
 ### Phase 8. Proof and break campaign
 - [ ] 8.1 Every row of Section 11 has a passing test or a published miss
-- [ ] 8.2 VAD agreement run on real or generated audio; publish misses
+- [x] 8.2 VAD agreement run on real or generated audio; publish misses
 - [ ] 8.3 Fault switch documented and wired to `/desk` buttons
 - [ ] 8.4 `docs/PROOF.md`, `docs/SDK_SURFACE.md`, `docs/FRICTION.md` complete
 

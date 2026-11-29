@@ -12,6 +12,7 @@ const sc = ami.rates.scenario.metrics
 const x3 = ami.rates.x3.metrics
 const tests = existsSync('docs/results/tests.json') ? JSON.parse(readFileSync('docs/results/tests.json', 'utf8')) : null
 const probe = existsSync('docs/results/probe.json') ? JSON.parse(readFileSync('docs/results/probe.json', 'utf8')) : null
+const vad = existsSync('docs/results/vad-agreement.json') ? JSON.parse(readFileSync('docs/results/vad-agreement.json', 'utf8')) : null
 const live = existsSync('docs/results/live.json') ? JSON.parse(readFileSync('docs/results/live.json', 'utf8')) : null
 const sdk = JSON.parse(readFileSync('apps/glasses/package.json', 'utf8')).dependencies['@evenrealities/even_hub_sdk']
 const git = (c: string) => { try { return execSync(c, { encoding: 'utf8' }).trim() } catch { return null } }
@@ -69,6 +70,7 @@ const facts = {
   },
   tests,
   probe,
+  vad: vad ? { conversations: vad.conversations, precision: vad.frameLevel.precision, recall: vad.frameLevel.recall, f1: vad.frameLevel.f1, onsetMedianMs: vad.onsetDelayMs.median, onsetP90Ms: vad.onsetDelayMs.p90, onsetMaxMs: vad.onsetDelayMs.max, releases: vad.cards.releases, releasesInsideSpeech: vad.cards.releasesStartedInsideSpeech, midSpeechRate: vad.cards.midSpeechRate, misses: vad.misses.length } : null,
   live,
   tapsToReply: 1,
   undoSeconds: 4,

@@ -1,0 +1,88 @@
+{
+ "generated": true,
+ "voices": {
+  "other": "en_GB-jenny_dioco-medium",
+  "self": "en_US-lessac-medium"
+ },
+ "sampleRate": 16000,
+ "durationSec": 59.07,
+ "segments": [
+  {
+   "role": "other",
+   "start": 1.8,
+   "end": 6.444,
+   "gapBefore": 0.8,
+   "text": "Then we need two people on site, one to load and one to check the count."
+  },
+  {
+   "role": "self",
+   "start": 6.99,
+   "end": 10.833,
+   "gapBefore": 0.55,
+   "text": "The shipment left the warehouse at nine and should reach the port before noon."
+  },
+  {
+   "role": "other",
+   "start": 11.497,
+   "end": 14.864,
+   "gapBefore": 0.66,
+   "text": "Yes, of course. I will ask accounts to send it over today."
+  },
+  {
+   "role": "self",
+   "start": 15.555,
+   "end": 19.537,
+   "gapBefore": 0.69,
+   "text": "It will be Omar in operations, and I will copy you on every message."
+  },
+  {
+   "role": "other",
+   "start": 20.057,
+   "end": 23.609,
+   "gapBefore": 0.52,
+   "text": "That sounds reasonable, as long as the paperwork is ready on our side."
+  },
+  {
+   "role": "self",
+   "start": 24.097,
+   "end": 27.138,
+   "gapBefore": 0.49,
+   "text": "We can split it across two days if that helps your planning."
+  },
+  {
+   "role": "other",
+   "start": 27.76,
+   "end": 30.662,
+   "gapBefore": 0.62,
+   "text": "That would be much better. Thank you for being flexible about it."
+  },
+  {
+   "role": "self",
+   "start": 30.961,
+   "end": 35.001,
+   "gapBefore": 0.3,
+   "text": "The new route saves about forty minutes, but it adds a toll on the way back."
+  },
+  {
+   "role": "self",
+   "start": 38.032,
+   "end": 42.096,
+   "gapBefore": 3.03,
+   "text": "One last thing, who will be the contact for urgent changes next month?"
+  },
+  {
+   "role": "self",
+   "start": 44.724,
+   "end": 49.507,
+   "gapBefore": 2.63,
+   "text": "I think we should move the delivery to Thursday, the drivers are fully booked on Wednesday."
+  },
+  {
+   "role": "other",
+   "start": 52.044,
+   "end": 55.074,
+   "gapBefore": 2.54,
+   "text": "Could you send me the updated invoice with the revised rates?"
+  }
+ ]
+}

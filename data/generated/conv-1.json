@@ -1,0 +1,88 @@
+{
+ "generated": true,
+ "voices": {
+  "other": "en_US-ryan-medium",
+  "self": "en_GB-jenny_dioco-medium"
+ },
+ "sampleRate": 16000,
+ "durationSec": 49.01,
+ "segments": [
+  {
+   "role": "other",
+   "start": 1.8,
+   "end": 5.225,
+   "gapBefore": 0.8,
+   "text": "That sounds reasonable, as long as the paperwork is ready on our side."
+  },
+  {
+   "role": "self",
+   "start": 5.535,
+   "end": 9.355,
+   "gapBefore": 0.31,
+   "text": "I am not sure the warehouse can handle that many pallets on a single day."
+  },
+  {
+   "role": "other",
+   "start": 9.954,
+   "end": 12.834,
+   "gapBefore": 0.6,
+   "text": "Yes, of course. I will ask accounts to send it over today."
+  },
+  {
+   "role": "self",
+   "start": 13.26,
+   "end": 17.718,
+   "gapBefore": 0.43,
+   "text": "Then we need two people on site, one to load and one to check the count."
+  },
+  {
+   "role": "other",
+   "start": 18.362,
+   "end": 21.671,
+   "gapBefore": 0.64,
+   "text": "Before we finish, I want to go over the insurance terms one more time."
+  },
+  {
+   "role": "self",
+   "start": 22.182,
+   "end": 25.874,
+   "gapBefore": 0.51,
+   "text": "The customer has asked for a signature at the loading dock this time."
+  },
+  {
+   "role": "other",
+   "start": 26.085,
+   "end": 28.848,
+   "gapBefore": 0.21,
+   "text": "Could you send me the updated invoice with the revised rates?"
+  },
+  {
+   "role": "other",
+   "start": 29.416,
+   "end": 32.806,
+   "gapBefore": 0.57,
+   "text": "One last thing, who will be the contact for urgent changes next month?"
+  },
+  {
+   "role": "self",
+   "start": 33.48,
+   "end": 36.777,
+   "gapBefore": 0.67,
+   "text": "Let me check with the team and come back to you this afternoon."
+  },
+  {
+   "role": "other",
+   "start": 37.383,
+   "end": 40.46,
+   "gapBefore": 0.61,
+   "text": "Everything is covered up to the declared value, nothing above that."
+  },
+  {
+   "role": "self",
+   "start": 41.073,
+   "end": 45.008,
+   "gapBefore": 0.61,
+   "text": "Can you confirm the price for the larger order before we sign anything?"
+  }
+ ]
+}

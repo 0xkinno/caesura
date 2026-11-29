@@ -1,0 +1,88 @@
+{
+ "generated": true,
+ "voices": {
+  "other": "en_US-lessac-medium",
+  "self": "en_GB-alan-medium"
+ },
+ "sampleRate": 16000,
+ "durationSec": 54.18,
+ "segments": [
+  {
+   "role": "other",
+   "start": 1.8,
+   "end": 5.538,
+   "gapBefore": 0.8,
+   "text": "Then we need two people on site, one to load and one to check the count."
+  },
+  {
+   "role": "other",
+   "start": 6.012,
+   "end": 9.843,
+   "gapBefore": 0.47,
+   "text": "That sounds reasonable, as long as the paperwork is ready on our side."
+  },
+  {
+   "role": "other",
+   "start": 10.063,
+   "end": 14.033,
+   "gapBefore": 0.22,
+   "text": "It will be Omar in operations, and I will copy you on every message."
+  },
+  {
+   "role": "self",
+   "start": 16.996,
+   "end": 21.478,
+   "gapBefore": 2.96,
+   "text": "Everything is covered up to the declared value, nothing above that."
+  },
+  {
+   "role": "other",
+   "start": 21.71,
+   "end": 25.03,
+   "gapBefore": 0.23,
+   "text": "That would be much better. Thank you for being flexible about it."
+  },
+  {
+   "role": "other",
+   "start": 25.407,
+   "end": 28.809,
+   "gapBefore": 0.38,
+   "text": "Let me check with the team and come back to you this afternoon."
+  },
+  {
+   "role": "self",
+   "start": 29.363,
+   "end": 33.716,
+   "gapBefore": 0.55,
+   "text": "I am not sure the warehouse can handle that many pallets on a single day."
+  },
+  {
+   "role": "other",
+   "start": 34.008,
+   "end": 37.445,
+   "gapBefore": 0.29,
+   "text": "Yes, of course. I will ask accounts to send it over today."
+  },
+  {
+   "role": "other",
+   "start": 38.04,
+   "end": 41.047,
+   "gapBefore": 0.6,
+   "text": "We can split it across two days if that helps your planning."
+  },
+  {
+   "role": "self",
+   "start": 41.656,
+   "end": 45.859,
+   "gapBefore": 0.61,
+   "text": "Good. Then I think we have covered everything we needed to today."
+  },
+  {
+   "role": "self",
+   "start": 46.3,
+   "end": 50.178,
+   "gapBefore": 0.44,
+   "text": "Could you send me the updated invoice with the revised rates?"
+  }
+ ]
+}

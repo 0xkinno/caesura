@@ -1,0 +1,88 @@
+{
+ "generated": true,
+ "voices": {
+  "other": "en_US-ryan-medium",
+  "self": "en_GB-alan-medium"
+ },
+ "sampleRate": 16000,
+ "durationSec": 59.71,
+ "segments": [
+  {
+   "role": "other",
+   "start": 1.8,
+   "end": 5.225,
+   "gapBefore": 0.8,
+   "text": "That sounds reasonable, as long as the paperwork is ready on our side."
+  },
+  {
+   "role": "self",
+   "start": 5.872,
+   "end": 10.121,
+   "gapBefore": 0.65,
+   "text": "Good. Then I think we have covered everything we needed to today."
+  },
+  {
+   "role": "other",
+   "start": 13.3,
+   "end": 16.609,
+   "gapBefore": 3.18,
+   "text": "The new route saves about forty minutes, but it adds a toll on the way back."
+  },
+  {
+   "role": "self",
+   "start": 17.262,
+   "end": 21.337,
+   "gapBefore": 0.65,
+   "text": "The customer has asked for a signature at the loading dock this time."
+  },
+  {
+   "role": "other",
+   "start": 24.207,
+   "end": 26.669,
+   "gapBefore": 2.87,
+   "text": "That would be much better. Thank you for being flexible about it."
+  },
+  {
+   "role": "self",
+   "start": 28.475,
+   "end": 32.295,
+   "gapBefore": 1.81,
+   "text": "Could you send me the updated invoice with the revised rates?"
+  },
+  {
+   "role": "other",
+   "start": 32.628,
+   "end": 35.623,
+   "gapBefore": 0.33,
+   "text": "Everything is covered up to the declared value, nothing above that."
+  },
+  {
+   "role": "self",
+   "start": 37.639,
+   "end": 42.41,
+   "gapBefore": 2.02,
+   "text": "The shipment left the warehouse at nine and should reach the port before noon."
+  },
+  {
+   "role": "other",
+   "start": 42.861,
+   "end": 45.833,
+   "gapBefore": 0.45,
+   "text": "I would rather keep the old schedule until the contract is renewed."
+  },
+  {
+   "role": "self",
+   "start": 46.417,
+   "end": 51.943,
+   "gapBefore": 0.58,
+   "text": "I think we should move the delivery to Thursday, the drivers are fully booked on Wednesday."
+  },
+  {
+   "role": "other",
+   "start": 52.41,
+   "end": 55.707,
+   "gapBefore": 0.47,
+   "text": "I am not sure the warehouse can handle that many pallets on a single day."
+  }
+ ]
+}

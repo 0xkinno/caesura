@@ -1,0 +1,71 @@
+{
+  "generated": true,
+  "voices": {
+    "other": "Piper en_US-ryan-medium (generated)",
+    "self": "Piper en_GB-jenny_dioco-medium (generated)"
+  },
+  "sampleRate": 16000,
+  "durationSec": 55.49,
+  "segments": [
+    {
+      "role": "other",
+      "start": 2.5,
+      "end": 8.433,
+      "text": "Thanks for coming in today. As I said on the phone, our new pallet rates start next month, and I wanted to walk you through the details."
+    },
+    {
+      "role": "self",
+      "start": 8.783,
+      "end": 12.591,
+      "text": "Yes, please go ahead. We move about forty pallets a week through the port."
+    },
+    {
+      "role": "other",
+      "start": 12.891,
+      "end": 18.777,
+      "text": "That is good volume. For that tier the rate drops by about eight percent, and we can guarantee the loading windows in the morning."
+    },
+    {
+      "role": "self",
+      "start": 19.227,
+      "end": 22.536,
+      "text": "That works for us. Can you put the loading windows in writing?"
+    },
+    {
+      "role": "other",
+      "start": 22.786,
+      "end": 26.129,
+      "text": "Of course. I will send that over today. Is there anything else you would like to cover?"
+    },
+    {
+      "role": "self",
+      "start": 28.329,
+      "end": 31.464,
+      "text": "Just the insurance terms, and then I think we are done."
+    },
+    {
+      "role": "other",
+      "start": 33.864,
+      "end": 39.495,
+      "text": "Sure. Insurance is included up to the declared value, and anything above that is a small surcharge per shipment."
+    },
+    {
+      "role": "self",
+      "start": 39.895,
+      "end": 41.497,
+      "text": "Understood. That is fair."
+    },
+    {
+      "role": "other",
+      "start": 41.847,
+      "end": 44.831,
+      "text": "Then we have a deal. I will have the contract ready for you on Thursday."
+    },
+    {
+      "role": "self",
+      "start": 47.331,
+      "end": 48.991,
+      "text": "Perfect. Thank you for your time."
+    }
+  ]
+}

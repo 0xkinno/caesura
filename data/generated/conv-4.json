@@ -1,0 +1,88 @@
+{
+ "generated": true,
+ "voices": {
+  "other": "en_GB-jenny_dioco-medium",
+  "self": "en_US-ryan-medium"
+ },
+ "sampleRate": 16000,
+ "durationSec": 53.52,
+ "segments": [
+  {
+   "role": "other",
+   "start": 1.8,
+   "end": 4.993,
+   "gapBefore": 0.8,
+   "text": "We can split it across two days if that helps your planning."
+  },
+  {
+   "role": "self",
+   "start": 5.205,
+   "end": 8.026,
+   "gapBefore": 0.21,
+   "text": "Can you confirm the price for the larger order before we sign anything?"
+  },
+  {
+   "role": "other",
+   "start": 8.523,
+   "end": 13.48,
+   "gapBefore": 0.5,
+   "text": "I think we should move the delivery to Thursday, the drivers are fully booked on Wednesday."
+  },
+  {
+   "role": "other",
+   "start": 16.047,
+   "end": 19.228,
+   "gapBefore": 2.57,
+   "text": "Let me check with the team and come back to you this afternoon."
+  },
+  {
+   "role": "self",
+   "start": 19.854,
+   "end": 22.536,
+   "gapBefore": 0.63,
+   "text": "Could you send me the updated invoice with the revised rates?"
+  },
+  {
+   "role": "other",
+   "start": 23.139,
+   "end": 26.784,
+   "gapBefore": 0.6,
+   "text": "Everything is covered up to the declared value, nothing above that."
+  },
+  {
+   "role": "self",
+   "start": 29.529,
+   "end": 33.07,
+   "gapBefore": 2.74,
+   "text": "Then we need two people on site, one to load and one to check the count."
+  },
+  {
+   "role": "other",
+   "start": 33.696,
+   "end": 37.377,
+   "gapBefore": 0.63,
+   "text": "The customer has asked for a signature at the loading dock this time."
+  },
+  {
+   "role": "self",
+   "start": 38.017,
+   "end": 41.465,
+   "gapBefore": 0.64,
+   "text": "Before we finish, I want to go over the insurance terms one more time."
+  },
+  {
+   "role": "other",
+   "start": 42.106,
+   "end": 45.822,
+   "gapBefore": 0.64,
+   "text": "The new route saves about forty minutes, but it adds a toll on the way back."
+  },
+  {
+   "role": "self",
+   "start": 46.48,
+   "end": 49.521,
+   "gapBefore": 0.66,
+   "text": "Yes, of course. I will ask accounts to send it over today."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-11-29T05:17:33.321Z",
+  "what": "Real audio front end (windowing, adaptive floor, voiced test, hangover) against six generated two-voice conversations. Roles are the annotation labels.",
+  "conversations": 6,
+  "frameLevel": {
+    "precision": 1,
+    "recall": 0.889,
+    "f1": 0.941,
+    "windows": 8187
+  },
+  "onsetDelayMs": {
+    "median": 44,
+    "p90": 75,
+    "max": 390
+  },
+  "cards": {
+    "releases": 17,
+    "releasesStartedInsideSpeech": 0,
+    "displayMs": 36170,
+    "midSpeechMs": 3630,
+    "midSpeechRate": 0.1
+  },
+  "perConversation": [
+    {
+      "file": "conv-1.json",
+      "voices": {
+        "other": "en_US-ryan-medium",
+        "self": "en_GB-jenny_dioco-medium"
+      },
+      "utterances": 11,
+      "engineSegments": 19,
+      "precision": 0.999,
+      "recall": 0.915
+    },
+    {
+      "file": "conv-2.json",
+      "voices": {
+        "other": "en_GB-alan-medium",
+        "self": "en_US-lessac-medium"
+      },
+      "utterances": 11,
+      "engineSegments": 24,
+      "precision": 1,
+      "recall": 0.836
+    },
+    {
+      "file": "conv-3.json",
+      "voices": {
+        "other": "en_US-lessac-medium",
+        "self": "en_GB-alan-medium"
+      },
+      "utterances": 11,
+      "engineSegments": 18,
+      "precision": 1,
+      "recall": 0.878
+    },
+    {
+      "file": "conv-4.json",
+      "voices": {
+        "other": "en_GB-jenny_dioco-medium",
+        "self": "en_US-ryan-medium"
+      },
+      "utterances": 11,
+      "engineSegments": 17,
+      "precision": 1,
+      "recall": 0.929
+    },
+    {
+      "file": "conv-5.json",
+      "voices": {
+        "other": "en_US-ryan-medium",
+        "self": "en_GB-alan-medium"
+      },
+      "utterances": 11,
+      "engineSegments": 17,
+      "precision": 0.999,
+      "recall": 0.916
+    },
+    {
+      "file": "conv-6.json",
+      "voices": {
+        "other": "en_GB-jenny_dioco-medium",
+        "self": "en_US-lessac-medium"
+      },
+      "utterances": 11,
+      "engineSegments": 18,
+      "precision": 1,
+      "recall": 0.871
+    }
+  ],
+  "misses": [
+    "conv-1.json: 7 utterance(s) split into more than one segment by an internal pause",
+    "conv-2.json: 8 utterance(s) split into more than one segment by an internal pause",
+    "conv-3.json: 7 utterance(s) split into more than one segment by an internal pause",
+    "conv-4.json: 6 utterance(s) split into more than one segment by an internal pause",
+    "conv-5.json: 6 utterance(s) split into more than one segment by an internal pause",
+    "conv-6.json: 6 utterance(s) split into more than one segment by an internal pause"
+  ]
+}

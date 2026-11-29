@@ -119,7 +119,8 @@ export class HoldQueue {
 
   private breakReason(m: IncomingMessage, now: number): BreakReason | undefined {
     const key = m.senderKey.toLowerCase()
-    if (this.cfg.vips.some((v) => v && v.toLowerCase() === key)) return 'vip'
+    const display = m.sender.toLowerCase()
+    if (this.cfg.vips.some((v) => v && (v.toLowerCase() === key || v.toLowerCase() === display))) return 'vip'
     if (this.cfg.alwaysThroughChats.includes(m.chatId)) return 'vip'
     const t = m.text.toLowerCase()
     if (this.cfg.alwaysWords.some((w) => w && t.includes(w.toLowerCase()))) return 'word'

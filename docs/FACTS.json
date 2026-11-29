@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T05:00:26.026Z",
-  "commit": "b5e52a4",
+  "generatedAt": "2026-11-29T05:17:42.905Z",
+  "commit": "34ea4df",
   "authors": [
     "0xkinno"
   ],
@@ -69,6 +69,19 @@
   },
   "tests": null,
   "probe": null,
+  "vad": {
+    "conversations": 6,
+    "precision": 1,
+    "recall": 0.889,
+    "f1": 0.941,
+    "onsetMedianMs": 44,
+    "onsetP90Ms": 75,
+    "onsetMaxMs": 390,
+    "releases": 17,
+    "releasesInsideSpeech": 0,
+    "midSpeechRate": 0.1,
+    "misses": 6
+  },
   "live": null,
   "tapsToReply": 1,
   "undoSeconds": 4,
