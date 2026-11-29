@@ -94,6 +94,15 @@ describe('hold queue', () => {
     expect(q.next(0)).toBeNull()
     expect(q.next(20_000)).not.toBeNull()
   })
+  it('queues never share state: muting a chat in one does not mute it in another', () => {
+    const a = new HoldQueue()
+    const b = new HoldQueue()
+    a.cfg.mutedUntil['dispatch'] = 9e15
+    a.cfg.vips.push('boss')
+    expect(b.cfg.mutedUntil['dispatch']).toBeUndefined()
+    expect(b.cfg.vips).toEqual([])
+    expect(new HoldQueue().cfg.alwaysWords).toEqual(['urgent', 'call me'])
+  })
   it('read receipts: only items that were on a card are candidates', () => {
     const q = new HoldQueue()
     const a = q.ingest(msg({ chatId: 'a', msgId: 5, at: 0 })).item!

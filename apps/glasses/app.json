@@ -1,0 +1,25 @@
+{
+  "package_id": "com.caesura.pause",
+  "edition": "202601",
+  "name": "CAESURA",
+  "version": "1.0.0",
+  "min_app_version": "2.5.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Connects to your Telegram account and to the CAESURA drafting and speech services.",
+      "whitelist": ["https://caesura.example"]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Listens to loudness and who is speaking, never to words, to find the pauses in a conversation."
+    },
+    {
+      "name": "phone-microphone",
+      "desc": "Battery saver mode uses the phone microphone for the same loudness check."
+    }
+  ],
+  "supported_languages": ["en"]
+}

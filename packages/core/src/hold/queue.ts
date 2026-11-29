@@ -29,6 +29,10 @@ export interface HeldItem {
   lastAt: number
   count: number
   msgIds: number[]
+  /** The newest message in the group, whatever its score. A refused send re-renders with this one. */
+  lastMsgId: number
+  lastText: string
+  lastSender: string
   lastMsgIdInChat: number
   score: number
   parts: ScoreParts
@@ -100,7 +104,9 @@ export class HoldQueue {
   cfg: HoldConfig
 
   constructor(cfg: Partial<HoldConfig> = {}) {
-    this.cfg = { ...DEFAULT_HOLD, ...cfg }
+    // deep copy: the defaults hold arrays and an object that must never be shared between queues
+    const base = JSON.parse(JSON.stringify(DEFAULT_HOLD)) as HoldConfig
+    this.cfg = { ...base, ...cfg, mutedUntil: { ...base.mutedUntil, ...(cfg.mutedUntil ?? {}) } }
   }
 
   setConfig(cfg: Partial<HoldConfig>) {
@@ -145,6 +151,9 @@ export class HoldQueue {
       open.count += 1
       open.msgIds = [...open.msgIds, m.msgId]
       open.lastAt = m.at
+      open.lastMsgId = m.msgId
+      open.lastText = m.text
+      open.lastSender = m.sender
       open.lastMsgIdInChat = Math.max(open.lastMsgIdInChat, m.msgId)
       if (parts.total >= open.parts.total) {
         open.msgId = m.msgId
@@ -173,6 +182,9 @@ export class HoldQueue {
         lastAt: m.at,
         count: 1,
         msgIds: [m.msgId],
+        lastMsgId: m.msgId,
+        lastText: m.text,
+        lastSender: m.sender,
         lastMsgIdInChat: m.msgId,
         score: parts.total,
         parts,
@@ -210,6 +222,7 @@ export class HoldQueue {
     const i = this.items.find((x) => x.chatId === chatId && x.msgIds.includes(msgId))
     if (!i) return null
     if (i.msgId === msgId) i.text = text
+    if (i.lastMsgId === msgId) i.lastText = text
     i.editedAt = editDate
     return i
   }
