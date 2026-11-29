@@ -1,5 +1,5 @@
 import {
-  HoldQueue, SendFlow, Windower, buildOptions, bytesToInt16, control, initialState, makeCard, realClock, step, WIN_MS,
+  filterDraft, HoldQueue, SendFlow, Windower, buildOptions, bytesToInt16, control, initialState, makeCard, realClock, step, WIN_MS,
   type ChatView, type Clock, type EngineEvent, type EngineState, type FlowState, type HeldItem, type ReplyOption, type Role, type Segment, type Win,
 } from '@caesura/core'
 import { EVENT_SOURCE, type GlassesBridge, type HubEvent } from './bridge/types'
@@ -366,6 +366,10 @@ export class Controller {
     const prior = (this.chatLines.get(it.chatId) ?? []).slice(0, -1).slice(-3)
     void this.api.draft({ message: it.text, prior }).then((r) => {
       this.drafts.set(key, { text: r.text, done: true })
+      if (r.text) {
+        const f = filterDraft(r.text)
+        if (!f.ok) this.log('draft-filtered', `model draft dropped (${f.reason}); the quick reply is used`)
+      }
       if (this.ui.k === 'card' && this.ui.itemId === it.id && !this.ui.touched && it.msgId === (this.queue.items.find((x) => x.id === it.id)?.msgId ?? -1)) {
         this.ui = { ...this.ui, opts: this.optionsFor(it) }
         this.render()

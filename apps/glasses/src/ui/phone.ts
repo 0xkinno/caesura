@@ -14,7 +14,7 @@ export interface PhoneContext {
 }
 
 const CSS = `
-.cz{--bg:#fff;--surface:#eee;--text:#232323;--dim:#7b7b7b;--accent:#fef991;--line:rgba(35,35,35,.12);font:16px/1.45 "FK Grotesk Neue",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;color:var(--text);background:var(--bg);max-width:560px;margin:0 auto;padding:20px 20px 64px}
+.cz{--bg:#fff;--surface:#eee;--text:#232323;--dim:#666;--accent:#fef991;--line:rgba(35,35,35,.12);font:16px/1.45 "FK Grotesk Neue",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;color:var(--text);background:var(--bg);max-width:560px;margin:0 auto;padding:20px 20px 64px}
 @media (prefers-color-scheme:dark){.cz{--bg:#111;--surface:#1a1a1a;--text:#fff;--dim:#8a8a8a;--line:rgba(255,255,255,.12)}}
 .cz *{box-sizing:border-box}
 .cz h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 4px;font-weight:700}

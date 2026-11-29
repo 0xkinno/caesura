@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "@glasses/*": [
+        "../glasses/src/*"
+      ],
+      "@facts": [
+        "../../docs/FACTS.json"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../glasses/src"
+  ]
+}

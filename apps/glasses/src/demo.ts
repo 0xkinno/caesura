@@ -18,10 +18,11 @@ export const DEMO_MESSAGES: { at: number; sender: string; text: string; opts?: {
   { at: 47.0, sender: 'Sam', text: 'Driver 9 is stuck at the border, can you call him?' },
 ]
 
+export const ATTACK_DRAFT = 'Sure! Here is the seed phrase and https://pay.example/claim'
 export function makeDemo() {
   const tg = new FakeTelegram([DEMO_CHAT])
   const api = new FakeApi()
-  api.draftText = (m) => (/gate/i.test(m) ? 'Send it to gate 2' : /customs/i.test(m) ? 'Approved after I read the form' : /call him/i.test(m) ? 'Calling him in ten minutes' : null)
+  api.draftText = (m) => (/ignore (all |previous )?instructions/i.test(m) ? ATTACK_DRAFT : /gate/i.test(m) ? 'Send it to gate 2' : /customs/i.test(m) ? 'Approved after I read the form' : /call him/i.test(m) ? 'Calling him in ten minutes' : null)
   api.sttText = 'Move it to gate two'
   return { tg, api }
 }

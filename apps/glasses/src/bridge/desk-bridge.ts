@@ -20,9 +20,12 @@ export class DeskBridge extends TestBridge {
     try { localStorage.setItem('caesura.desk', JSON.stringify(Object.fromEntries(this.storage))) } catch { /* ignore */ }
     return ok
   }
+  /** The desk does not prompt for the microphone at load: it waits for startLiveMic(). */
+  liveMic = false
   override async audioControl(on: boolean, source: 'glasses' | 'phone') {
     if (!on) { this.mic?.stop(); this.audioOn = false; return true }
     if (this.audioDenied) return false
+    if (!this.liveMic) { this.audioOn = true; this.audioSource = source; return true }
     try {
       this.mic = this.mic ?? new DeskMic((pcm, role) => this.emit({ kind: 'audio', pcm, role, direction: null, source }))
       await this.mic.startMicrophone()
@@ -32,6 +35,10 @@ export class DeskBridge extends TestBridge {
     } catch {
       return false
     }
+  }
+  async startLiveMic(): Promise<boolean> {
+    this.liveMic = true
+    return this.audioControl(true, 'glasses')
   }
   /** Play a decoded clip through the engine in real time, with a role per 100 ms frame. */
   async playClip(samples16k: Float32Array, roleAt: (ms: number) => Role, onProgress?: (ms: number) => void): Promise<void> {
