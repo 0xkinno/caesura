@@ -5,7 +5,7 @@ const TTL = 24 * 3600
 
 interface Snap { held: number; needYou: number; items: { name: string; preview: string; waitingMin: number }[]; at: number }
 
-const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}.` : s).replace(/[–—]/g, '-')
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}.` : s).replace(/[\u2013\u2014]/g, '-')
 
 /** Display strings only: the App renders what it gets. Card shows counts and two names, Expanded up to five lines. */
 export function widgetPayload(s: Snap | null) {

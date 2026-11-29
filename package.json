@@ -10,12 +10,13 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit false || true",
-    "proof": "tsx scripts/ami-fetch.ts && tsx scripts/ami-replay.ts && tsx scripts/facts.ts",
+    "proof": "tsx scripts/ami-replay.ts && tsx scripts/facts.ts && tsx scripts/gen-proof.ts",
     "facts": "tsx scripts/facts.ts",
     "scan": "bash scripts/scan-names.sh",
     "copy": "tsx scripts/check-copy.ts",
     "build:all": "bash scripts/build-all.sh",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "gates": "pnpm test && pnpm scan && pnpm copy"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

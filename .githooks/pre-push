@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Blocks a push when a reference name is in the tree, or when the copy rules are broken.
+bash scripts/scan-names.sh || exit 1
+npx --no-install tsx scripts/check-copy.ts || exit 1

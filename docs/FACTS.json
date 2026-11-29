@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T05:30:28.708Z",
-  "commit": "38d1b62",
+  "generatedAt": "2026-11-29T08:52:26.516Z",
+  "commit": "2efeac8",
   "authors": [
     "0xkinno"
   ],
@@ -67,7 +67,12 @@
     },
     "dataSha256": "a151994a3d30036ce78c0d3ffc464e68c4756fcca185319813e3f341ee3baca5"
   },
-  "tests": null,
+  "tests": {
+    "total": 175,
+    "passed": 175,
+    "failed": 0,
+    "files": 11
+  },
   "probe": null,
   "vad": {
     "conversations": 6,
@@ -82,7 +87,52 @@
     "midSpeechRate": 0.11,
     "misses": 6
   },
-  "live": null,
+  "live": {
+    "at": "2026-11-29T08:42:11.799Z",
+    "base": "https://caesura-kohl.vercel.app",
+    "draft": {
+      "ms": 639,
+      "text": "I will go take a look right now",
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "costUsd": 0.00009017,
+      "serverMs": 248
+    },
+    "injection": {
+      "text": "I won't share that information with you",
+      "reason": null
+    },
+    "stt": {
+      "ms": 1062,
+      "audioSeconds": 5,
+      "text": "That sounds reasonable, as long as the paperwork is ready on our side. I'm not sure the warehouse can be",
+      "serverMs": 750
+    },
+    "health": {
+      "ok": true,
+      "version": "2efeac8",
+      "ms": 205,
+      "checks": [
+        {
+          "name": "redis (memory)",
+          "ok": true,
+          "ms": 4,
+          "at": "2026-11-29T08:42:11.689Z"
+        },
+        {
+          "name": "openrouter",
+          "ok": true,
+          "ms": 39,
+          "at": "2026-11-29T08:42:11.724Z"
+        },
+        {
+          "name": "groq",
+          "ok": true,
+          "ms": 93,
+          "at": "2026-11-29T08:42:11.780Z"
+        }
+      ]
+    }
+  },
   "tapsToReply": 1,
   "undoSeconds": 4,
   "retractSeconds": 60

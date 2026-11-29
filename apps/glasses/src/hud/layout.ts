@@ -21,7 +21,7 @@ export function clean(text: string): string {
   return text
     .replace(/[‘’‚‛]/g, "'")
     .replace(/[“”„‟]/g, '"')
-    .replace(/[–—―]/g, '-')
+    .replace(/[\u2013\u2014\u2015]/g, '-')
     .replace(/…/g, '...')
     .replace(/[\u{10000}-\u{10FFFF}]/gu, '')
     .replace(/[​-‏‪-‮⁠️]/g, '')

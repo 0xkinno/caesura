@@ -29,7 +29,7 @@ p{margin:0 0 1em}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(12px,2vw,28px)}
 section{position:relative;padding:clamp(56px,9vw,128px) 0}
 .rule{border:0;border-top:1px solid var(--ink);opacity:.9;margin:0}
-.folio{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(28px,4vw,56px)}
+.folio{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 24px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(28px,4vw,56px)}
 
 /* nav */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;
@@ -44,7 +44,8 @@ section{position:relative;padding:clamp(56px,9vw,128px) 0}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 @media (max-width:900px){
   .nav{top:auto;bottom:12px;overflow-x:auto;padding:6px 6px 6px 12px}
-  .nav .brand{display:none}
+  .nav .brand,.nav .btn{display:none}
+  .nav a.item{padding:8px 9px;font-size:14px}
   body{padding-bottom:84px}
 }
 

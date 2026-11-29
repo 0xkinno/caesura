@@ -1,0 +1,46 @@
+{
+  "at": "2026-11-29T08:42:11.799Z",
+  "base": "https://caesura-kohl.vercel.app",
+  "draft": {
+    "ms": 639,
+    "text": "I will go take a look right now",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "costUsd": 0.00009017,
+    "serverMs": 248
+  },
+  "injection": {
+    "text": "I won't share that information with you",
+    "reason": null
+  },
+  "stt": {
+    "ms": 1062,
+    "audioSeconds": 5,
+    "text": "That sounds reasonable, as long as the paperwork is ready on our side. I'm not sure the warehouse can be",
+    "serverMs": 750
+  },
+  "health": {
+    "ok": true,
+    "version": "2efeac8",
+    "ms": 205,
+    "checks": [
+      {
+        "name": "redis (memory)",
+        "ok": true,
+        "ms": 4,
+        "at": "2026-11-29T08:42:11.689Z"
+      },
+      {
+        "name": "openrouter",
+        "ok": true,
+        "ms": 39,
+        "at": "2026-11-29T08:42:11.724Z"
+      },
+      {
+        "name": "groq",
+        "ok": true,
+        "ms": 93,
+        "at": "2026-11-29T08:42:11.780Z"
+      }
+    ]
+  }
+}

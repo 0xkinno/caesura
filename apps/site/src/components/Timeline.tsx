@@ -22,7 +22,7 @@ export function Timeline({ view }: { view: ControllerView }) {
         return <rect key={i} x={x(s.startMs)} y={y} width={Math.max(2, x(s.endMs) - x(s.startMs))} height={up || down ? 40 : 40} rx="3" fill={s.role === 'unknown' ? '#8d909a' : 'var(--ink)'} opacity={s.role === 'unknown' ? 0.7 : 1} />
       })}
       {view.marks.map((m, i) => (
-        <g key={i}><line x1={x(m.atMs)} x2={x(m.atMs)} y1="8" y2={H - 8} stroke={m.kind === 'release' ? '#0b9a5a' : 'var(--signal)'} strokeWidth="3" /><text x={x(m.atMs) + 4} y="20" fontSize="10" fontFamily="var(--mono)" fill={m.kind === 'release' ? '#0b6f41' : 'var(--signal)'}>{m.kind}</text></g>
+        <g key={i}><line x1={x(m.atMs)} x2={x(m.atMs)} y1="8" y2={H - 8} stroke={m.kind === 'release' ? '#0b9a5a' : 'var(--signal)'} strokeWidth="3" /><text x={x(m.atMs) + 4} y={m.kind === 'release' ? 20 : 34} fontSize="10" fontFamily="var(--mono)" fill={m.kind === 'release' ? '#0b6f41' : 'var(--signal)'}>{m.kind}</text></g>
       ))}
       <line x1={W - 2} x2={W - 2} y1="0" y2={H} stroke="var(--ink)" strokeDasharray="3 3" />
       <text x="8" y="16" fontSize="10" fontFamily="var(--mono)" fill="var(--ink-soft)">self</text>
