@@ -46,6 +46,8 @@ export class DeskBridge extends TestBridge {
     await this.mic.playSamples(samples16k, roleAt, onProgress)
   }
   stopClip() { this.mic?.stopPlayback() }
+  pauseClip() { this.mic?.pausePlayback() }
+  resumeClip() { this.mic?.resumePlayback() }
   /** Feed frames at once (the recorded run uses this at its own speed). */
   pushFrame(pcm: Uint8Array, role: Role) { this.emit({ kind: 'audio', pcm, role, direction: null, source: 'glasses' }) }
   setWearing(w: boolean) { this.setDevice({ isWearing: w } as Partial<DeviceState>) }
@@ -100,27 +102,39 @@ export class DeskMic {
     this.node = null; this.stream = null; this.ctx = null
   }
 
+  private cur: { samples: Float32Array; roleAt: (ms: number) => Role; onProgress?: (ms: number) => void; resolve: () => void } | null = null
+  private pos = 0
+
   playSamples(samples: Float32Array, roleAt: (ms: number) => Role, onProgress?: (ms: number) => void): Promise<void> {
     this.stopPlayback()
     return new Promise((resolve) => {
-      let i = 0
-      const t0 = performance.now()
-      this.timer = setInterval(() => {
-        // keep to real time even if the tab was throttled
-        const target = Math.floor(((performance.now() - t0) / 1000) * 16_000 / 1600)
-        while (i <= target && i * 1600 < samples.length) {
-          const slice = samples.subarray(i * 1600, i * 1600 + 1600)
-          const pcm = new Int16Array(1600)
-          for (let k = 0; k < slice.length; k++) pcm[k] = Math.round(Math.max(-1, Math.min(1, slice[k] ?? 0)) * 32767)
-          this.onFrame(new Uint8Array(pcm.buffer), roleAt(i * 100))
-          i++
-        }
-        onProgress?.(i * 100)
-        if (i * 1600 >= samples.length) { this.stopPlayback(); resolve() }
-      }, 50)
+      this.cur = { samples, roleAt, ...(onProgress ? { onProgress } : {}), resolve }
+      this.pos = 0
+      this.loop()
     })
   }
-  stopPlayback() { if (this.timer) clearInterval(this.timer); this.timer = null }
+
+  /** Real time playback that survives a pause: time is measured from the frame position, not from the start. */
+  private loop() {
+    const c = this.cur
+    if (!c) return
+    const t0 = performance.now() - this.pos * 100
+    this.timer = setInterval(() => {
+      const target = Math.floor((performance.now() - t0) / 100)
+      while (this.pos <= target && this.pos * 1600 < c.samples.length) {
+        const slice = c.samples.subarray(this.pos * 1600, this.pos * 1600 + 1600)
+        const pcm = new Int16Array(1600)
+        for (let k = 0; k < slice.length; k++) pcm[k] = Math.round(Math.max(-1, Math.min(1, slice[k] ?? 0)) * 32767)
+        this.onFrame(new Uint8Array(pcm.buffer), c.roleAt(this.pos * 100))
+        this.pos++
+      }
+      c.onProgress?.(this.pos * 100)
+      if (this.pos * 1600 >= c.samples.length) { const r = c.resolve; this.stopPlayback(); r() }
+    }, 50)
+  }
+  pausePlayback() { if (this.timer) clearInterval(this.timer); this.timer = null }
+  resumePlayback() { if (this.cur && !this.timer) this.loop() }
+  stopPlayback() { if (this.timer) clearInterval(this.timer); this.timer = null; this.cur = null; this.pos = 0 }
 }
 
 /** Decode any audio file to mono 16 kHz floats in the browser. */

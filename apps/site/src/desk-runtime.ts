@@ -46,6 +46,8 @@ export function createDesk() {
       audio?.pause()
     },
     stop() { bridge.stopClip(); playing = false },
+    pause() { bridge.pauseClip() },
+    resume() { bridge.resumeClip() },
     async liveMic() { await ready; return bridge.startLiveMic() },
     ring(kind: 'tap' | 'double' | 'hold-start' | 'hold-end' | 'swipe-up' | 'swipe-down') {
       if (kind === 'swipe-up' || kind === 'swipe-down') bridge.emit({ kind })

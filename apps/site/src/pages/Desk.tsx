@@ -14,6 +14,7 @@ export default function DeskPage() {
   const [sound, setSound] = useState(false)
   const [progress, setProgress] = useState(0)
   const [running, setRunning] = useState(false)
+  const [paused, setPaused] = useState(false)
   const [slow, setSlow] = useState(false)
   const [noRole, setNoRole] = useState(false)
   const [health, setHealth] = useState<Health | null>(null)
@@ -70,7 +71,8 @@ export default function DeskPage() {
             <h3>Run it</h3>
             <div className="row-btn">
               <button className="btn" disabled={running} onClick={play}>Play the recorded run</button>
-              <button className="btn alt" onClick={() => { desk.stop(); setGen((g) => g + 1); setRunning(false); setProgress(0); explain('Restarted from a clean state.') }}>Restart</button>
+              <button className="btn alt" disabled={!running} aria-pressed={paused} onClick={() => { if (paused) { desk.resume(); setPaused(false) } else { desk.pause(); setPaused(true) } }}>{paused ? 'Resume the clip' : 'Pause the clip'}</button>
+              <button className="btn alt" onClick={() => { desk.stop(); setPaused(false); setGen((g) => g + 1); setRunning(false); setProgress(0); explain('Restarted from a clean state.') }}>Restart</button>
               <button className="btn alt" onClick={mic}>Run it live with your microphone</button>
             </div>
             <label style={{ display: 'block', marginTop: 10, fontSize: 14 }}><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Play the sound too</label>
