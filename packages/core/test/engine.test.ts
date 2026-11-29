@@ -58,7 +58,7 @@ describe('front end', () => {
 
 describe('voice activity', () => {
   it('learns the floor during warm-up and does not call room tone speech', () => {
-    const { events } = drive(synth(5000, []))
+    const { events } = drive(synth(5000, []), {}, 0)
     expect(events).toEqual([])
   })
   it('needs three voiced windows to open and 200 ms of silence to close', () => {
@@ -151,7 +151,7 @@ describe('gap model', () => {
 
 describe('phase machine', () => {
   it('stays IDLE for one speaker saying one thing', () => {
-    const r = drive(synth(8000, [{ start: 1000, end: 2000, role: 'other' }]))
+    const r = drive(synth(8000, [{ start: 1000, end: 2000, role: 'other' }]), {}, 0)
     expect(r.state.phase).toBe('IDLE')
   })
   it('enters TALKING after two segments and 3 s of speech, then AFTER after 8 s of silence', () => {
@@ -161,7 +161,7 @@ describe('phase machine', () => {
   })
   it('releases once in the first lull after an exchange and not before the threshold', () => {
     const r = drive(synth(14_000, exchange()), {}, 1)
-    const rel = r.events.filter((e) => e.kind === 'release')
+    const rel = r.events.filter((e) => e.kind === 'release' && e.origin === 'TALKING')
     expect(rel).toHaveLength(1)
     const e = rel[0]!
     if (e.kind !== 'release') throw new Error('x')
@@ -170,7 +170,7 @@ describe('phase machine', () => {
     expect(e.thresholdMs).toBeGreaterThanOrEqual(K.LULL_MIN_MS)
   })
   it('does not release when nothing is waiting', () => {
-    expect(drive(synth(14_000, exchange()), {}, 0).events.filter((e) => e.kind === 'release')).toHaveLength(0)
+    expect(drive(synth(14_000, exchange()), {}, 0).events.filter((e) => e.kind === 'release' && e.origin === 'TALKING')).toHaveLength(0)
   })
   it('does not release when one person keeps talking (no exchange completed)', () => {
     const mono = [
@@ -178,18 +178,18 @@ describe('phase machine', () => {
       { start: 5000, end: 7000, role: 'other' as const },
       { start: 9000, end: 11000, role: 'other' as const },
     ]
-    expect(drive(synth(14_000, mono), {}, 1).events.filter((e) => e.kind === 'release')).toHaveLength(0)
+    expect(drive(synth(14_000, mono), {}, 1).events.filter((e) => e.kind === 'release' && e.origin === 'TALKING')).toHaveLength(0)
   })
   it('releases after the wearer finishes a turn', () => {
     const specs = [
       { start: 1000, end: 3000, role: 'other' as const },
       { start: 3300, end: 5000, role: 'self' as const },
     ]
-    expect(drive(synth(9000, specs), {}, 1).events.filter((e) => e.kind === 'release')).toHaveLength(1)
+    expect(drive(synth(9000, specs), {}, 1).events.filter((e) => e.kind === 'release' && e.origin === 'TALKING')).toHaveLength(1)
   })
   it('with unknown roles it waits 300 ms longer and skips the exchange rule', () => {
-    const known = drive(synth(14_000, exchange()), {}, 1).events.find((e) => e.kind === 'release')!
-    const unknown = drive(synth(14_000, exchange(), { stripRoles: true }), {}, 1).events.find((e) => e.kind === 'release')!
+    const known = drive(synth(14_000, exchange()), {}, 1).events.find((e) => e.kind === 'release' && e.origin === 'TALKING')!
+    const unknown = drive(synth(14_000, exchange(), { stripRoles: true }), {}, 1).events.find((e) => e.kind === 'release' && e.origin === 'TALKING')!
     if (known.kind !== 'release' || unknown.kind !== 'release') throw new Error('x')
     expect(unknown.rolesKnown).toBe(false)
     expect(unknown.thresholdMs).toBeGreaterThanOrEqual(known.thresholdMs + K.UNKNOWN_ROLE_PENALTY_MS - 1)
@@ -197,14 +197,14 @@ describe('phase machine', () => {
   it('collapses on the first voiced window after a release', () => {
     const specs = [...exchange(), { start: 12_500, end: 13_500, role: 'other' as const }]
     const r = drive(synth(15_000, specs), {}, 1)
-    const rel = r.events.find((e) => e.kind === 'release')!
-    const col = r.events.find((e) => e.kind === 'collapse')!
+    const rel = r.events.find((e) => e.kind === 'release' && e.origin === 'TALKING')!
+    const col = r.events.find((e) => e.kind === 'collapse' && (e as { atMs: number }).atMs >= (rel as { atMs: number }).atMs)!
     if (rel.kind !== 'release' || col.kind !== 'collapse') throw new Error('x')
     expect(col.atMs).toBeGreaterThan(rel.atMs)
     expect(col.atMs).toBeLessThanOrEqual(12_500 + K.OPEN_WINDOWS * K.WIN_MS)
   })
   it('gives only one card per lull even if speech never resumes', () => {
-    expect(drive(synth(20_000, exchange()), {}, 5).events.filter((e) => e.kind === 'release')).toHaveLength(1)
+    expect(drive(synth(20_000, exchange()), {}, 5).events.filter((e) => e.kind === 'release' && e.origin === 'TALKING')).toHaveLength(1)
   })
   it('hold-everything arms TALKING with no speech and holds off AFTER', () => {
     let s = initialState()
@@ -233,9 +233,23 @@ describe('phase machine', () => {
       specs.push({ start: t + 1800, end: t + 3000, role: 'self' as const })
     }
     const r = drive(synth(12 * 60_000, specs), {}, 1)
-    const times = r.events.filter((e) => e.kind === 'release').map((e) => (e.kind === 'release' ? e.atMs : 0))
+    const times = r.events.filter((e) => e.kind === 'release' && e.origin === 'TALKING').map((e) => (e.kind === 'release' ? e.atMs : 0))
     for (const t0 of times) expect(times.filter((t) => t >= t0 && t < t0 + K.BUDGET_WINDOW_MS).length).toBeLessThanOrEqual(3)
     expect(times.length).toBeGreaterThanOrEqual(3)
+  })
+  it('IDLE inbox mode: shows a held item only in quiet, never while someone speaks', () => {
+    // one short utterance (not a conversation) with a message waiting the whole time
+    const r = drive(synth(8000, [{ start: 2000, end: 3000, role: 'other' }]), {}, 1)
+    const idle = r.events.filter((e) => e.kind === 'release' && e.origin === 'IDLE')
+    expect(idle.length).toBeGreaterThanOrEqual(1)
+    for (const e of idle) if (e.kind === 'release') expect(e.atMs > 3000 + 1000 || e.atMs < 2000 + 30).toBe(true)
+    expect(r.events.some((e) => e.kind === 'collapse')).toBe(true) // speech began while the idle card was up
+  })
+  it('card-done leaves PAUSE; an idle card then returns to IDLE and may be followed by the next one', () => {
+    let st = drive(synth(1500, []), {}, 2).state
+    expect(st.phase).toBe('PAUSE')
+    st = control(st, { type: 'card-done' }, 1500).state
+    expect(st.phase).toBe('IDLE')
   })
   it('state is plain JSON and survives a round trip (background migration)', () => {
     const r = drive(synth(8000, exchange()), {}, 1)

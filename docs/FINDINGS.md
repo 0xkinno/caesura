@@ -69,4 +69,4 @@ catch-up summary, which happens in silence and counts as zero mid-speech time.
 
 ## Deviations
 
-(none yet)
+1. Logged before the first full run. After this file was committed and before any replay result was produced, the engine gained an inbox rule for the IDLE state (a held item may show only after 1.2 s of quiet when no conversation is detected) and a `card-done` control, so that a card can never appear while someone is speaking even before a conversation is recognised. No constant changed. A two-meeting smoke run was made to test the script; its numbers are not used anywhere.

@@ -22,7 +22,9 @@ const timeline = (maxItems: number, maxGap = 6000, maxDur = 4000) =>
       return { specs, total: t + 12_000 }
     })
 
-const relOf = (events: EngineEvent[]) => events.filter((e): e is Extract<EngineEvent, { kind: 'release' }> => e.kind === 'release')
+const relAll = (events: EngineEvent[]) => events.filter((e): e is Extract<EngineEvent, { kind: 'release' }> => e.kind === 'release')
+/** Conversation releases only: inbox-mode (IDLE) cards are not part of the interruption budget. */
+const relOf = (events: EngineEvent[]) => relAll(events).filter((e) => e.origin === 'TALKING')
 
 describe('engine properties (fast-check)', () => {
   it('1. no release during speech', () => {
@@ -32,7 +34,7 @@ describe('engine properties (fast-check)', () => {
         const r = drive(synth(total, specs), {}, 1, (e, st) => {
           if (e.kind === 'release' && (st.inSpeech || st.openCount > 0)) bad.push(`state ${e.atMs}`)
         })
-        for (const e of relOf(r.events)) {
+        for (const e of relAll(r.events)) {
           for (const s of specs) // a release is decided at a window boundary, so speech that starts inside the last silent window is invisible to it
           if (e.atMs > s.start + K.WIN_MS && e.atMs <= s.end + K.WIN_MS) bad.push(`inside ${s.start}-${s.end} at ${e.atMs}`)
         }
@@ -46,7 +48,7 @@ describe('engine properties (fast-check)', () => {
     fc.assert(
       fc.property(timeline(30), ({ specs, total }) => {
         const r = drive(synth(total, specs), {}, 1)
-        for (const rel of relOf(r.events)) {
+        for (const rel of relAll(r.events)) {
           const next = specs.find((s) => s.start + K.WIN_MS >= rel.atMs)
           if (!next) continue
           const col = r.events.find((e) => e.kind === 'collapse' && e.atMs >= rel.atMs - K.WIN_MS)
@@ -145,7 +147,11 @@ describe('engine properties (fast-check)', () => {
     fc.assert(
       fc.property(fc.integer({ min: 1000, max: 120_000 }), fc.integer({ min: -70, max: -45 }), (total, db) => {
         const wins = synth(total, []).map((w) => ({ ...w, rmsDb: db }))
-        expect(drive(wins, {}, 3).events).toEqual([])
+        expect(drive(wins, {}, 0).events).toEqual([])
+        // with items waiting, quiet may only ever produce inbox cards, never a conversation or a segment
+        const w3 = drive(wins, {}, 3).events
+        expect(w3.every((e) => e.kind === 'release' || e.kind === 'phase')).toBe(true)
+        expect(w3.filter((e) => e.kind === 'release' && e.origin !== 'IDLE')).toEqual([])
       }),
       { numRuns: RUNS },
     )

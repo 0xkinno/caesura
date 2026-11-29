@@ -9,6 +9,8 @@ export interface Win {
   role: Role
   direction: number | null
 }
+/** Stand-in for "no voice yet" that survives JSON (-Infinity does not). */
+export const NEVER = -1e12
 export type Phase = 'IDLE' | 'TALKING' | 'PAUSE' | 'AFTER'
 export interface Segment {
   startMs: number
@@ -34,6 +36,8 @@ export const DEFAULT_CONFIG: EngineConfig = {
 export interface EngineState {
   cfg: EngineConfig
   phase: Phase
+  /** Where a PAUSE came from, so a collapsed card returns to the right phase. */
+  pauseOrigin: 'IDLE' | 'TALKING'
   floorDb: number
   warmup: number
   openCount: number
@@ -60,7 +64,7 @@ export type EngineEvent =
   | { kind: 'segment'; seg: Segment }
   | { kind: 'phase'; from: Phase; to: Phase; atMs: number }
   /** The HUD may show ONE card. Carries the evidence so the desk can show the decision. */
-  | { kind: 'release'; atMs: number; silenceMs: number; thresholdMs: number; rolesKnown: boolean }
+  | { kind: 'release'; atMs: number; silenceMs: number; thresholdMs: number; rolesKnown: boolean; origin: 'IDLE' | 'TALKING' }
   /** Speech resumed: hide the card now. */
   | { kind: 'collapse'; atMs: number }
 
@@ -69,18 +73,21 @@ export type Control =
   | { type: 'calendar'; active: boolean }
   | { type: 'waiting'; n: number }
   | { type: 'drain' }
+  /** The card was read, answered or left: leave PAUSE without waiting for speech. */
+  | { type: 'card-done' }
 
 export function initialState(cfg: Partial<EngineConfig> = {}): EngineState {
   return {
     cfg: { ...DEFAULT_CONFIG, ...cfg },
     phase: 'IDLE',
+    pauseOrigin: 'TALKING',
     floorDb: K.FLOOR_INITIAL_DB,
     warmup: K.WARMUP_WINDOWS,
     openCount: 0,
     candidateStartMs: 0,
     inSpeech: false,
     speechStartMs: 0,
-    lastVoiceMs: Number.NEGATIVE_INFINITY,
+    lastVoiceMs: NEVER,
     votes: { self: 0, other: 0, unknown: 0 },
     dirVotes: {},
     segments: [],
@@ -261,7 +268,7 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
       // Never fight the conversation: the first voiced window already hides a shown card.
       if (s.phase === 'PAUSE') {
         events.push({ kind: 'collapse', atMs: w.tMs })
-        setPhase(s, 'TALKING', w.tMs, events)
+        setPhase(s, s.pauseOrigin, w.tMs, events)
       }
       if (s.openCount >= K.OPEN_WINDOWS) {
         s.inSpeech = true
@@ -282,7 +289,20 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
   const silence = s.inSpeech ? 0 : tEnd - s.lastVoiceMs
   switch (s.phase) {
     case 'IDLE':
-      if (conversationEvidence(s, tEnd)) setPhase(s, 'TALKING', w.tMs, events)
+      if (conversationEvidence(s, tEnd)) {
+        setPhase(s, 'TALKING', w.tMs, events)
+      } else if (
+        // Inbox mode: nobody is talking to the wearer, so a held item may show, but only in quiet.
+        s.warmup === 0 &&
+        s.waiting > 0 &&
+        !s.inSpeech &&
+        s.openCount === 0 &&
+        silence >= K.LULL_MIN_MS
+      ) {
+        s.pauseOrigin = 'IDLE'
+        events.push({ kind: 'release', atMs: tEnd, silenceMs: silence, thresholdMs: K.LULL_MIN_MS, rolesKnown: !!s.lastSeg && s.lastSeg.role !== 'unknown', origin: 'IDLE' })
+        setPhase(s, 'PAUSE', tEnd, events)
+      }
       break
     case 'AFTER':
       if (conversationEvidence(s, tEnd)) setPhase(s, 'TALKING', w.tMs, events)
@@ -302,7 +322,8 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
       ) {
         s.releasesThisLull++
         s.releaseTimes = [...s.releaseTimes.filter((t) => tEnd - t < K.BUDGET_WINDOW_MS), tEnd]
-        events.push({ kind: 'release', atMs: tEnd, silenceMs: silence, thresholdMs: thr, rolesKnown })
+        s.pauseOrigin = 'TALKING'
+        events.push({ kind: 'release', atMs: tEnd, silenceMs: silence, thresholdMs: thr, rolesKnown, origin: 'TALKING' })
         setPhase(s, 'PAUSE', tEnd, events)
       } else if (!armed && !s.inSpeech && silence >= K.END_OF_CONVERSATION_MS) {
         enterAfter(s, tEnd, events)
@@ -310,7 +331,7 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
       break
     }
     case 'PAUSE':
-      if (!armed && !s.inSpeech && silence >= K.END_OF_CONVERSATION_MS) enterAfter(s, tEnd, events)
+      if (s.pauseOrigin === 'TALKING' && !armed && !s.inSpeech && silence >= K.END_OF_CONVERSATION_MS) enterAfter(s, tEnd, events)
       break
   }
   return { state: s, events }
@@ -334,6 +355,9 @@ export function control(prev: EngineState, c: Control, atMs: number): { state: E
       break
     case 'drain':
       if (s.phase === 'AFTER') setPhase(s, 'IDLE', atMs, events)
+      break
+    case 'card-done':
+      if (s.phase === 'PAUSE') setPhase(s, s.pauseOrigin, atMs, events)
       break
   }
   return { state: s, events }
