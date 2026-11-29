@@ -68,6 +68,24 @@ which agrees with the AMI replay above from an independent source.
 14. `textContainerUpgrade` latency in the simulator: 2.9 ms on average over 20 writes. The hardware link is
     far slower, so the writer paces at 120 ms.
 
+### Follow-up analysis: why only 23% of pauses last four seconds
+
+`scripts/pause-survival.ts`, results in `docs/results/pause-survival.json`. Descriptive only, nothing was tuned from it.
+Given a silence that has already lasted t seconds in the 170 meetings, the chance that it lasts at least four more:
+
+| Silence reached | Occurrences per meeting hour | Lasts 4 s more |
+|---|---|---|
+| 1.2 s | 148 | 11% |
+| 1.6 s | 99 | 14% |
+| 2.0 s | 72 | 18% |
+| 2.4 s | 54 | 21% |
+| 3.0 s | 38 | 25% |
+| 4.0 s | 25 | 31% |
+
+Waiting longer helps slowly and halves the number of chances, so a higher threshold cannot fix the low useful-pause rate. The
+rate is mostly a property of dense meetings. The lever for the next version is the card, not the threshold: a smaller card that
+needs a shorter pause (sender and six words, readable in about a second and a half), scaled up when the silence has already run long.
+
 ## Deviations`.
 
 ## What is replayed

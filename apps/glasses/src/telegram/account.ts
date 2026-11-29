@@ -219,7 +219,8 @@ export class AccountAdapter implements TelegramAdapter {
 
   async send(a: { chatId: string; text: string; replyTo: number; randomId: string }): Promise<{ id: number }> {
     const peer = await this.peer(a.chatId)
-    const sent = await this.client.sendMessage(peer, { message: a.text, replyTo: a.replyTo })
+    // replyTo 0 means a plain message (used by the setup page's test send)
+    const sent = await this.client.sendMessage(peer, a.replyTo ? { message: a.text, replyTo: a.replyTo } : { message: a.text })
     return { id: Number(sent.id) }
   }
 

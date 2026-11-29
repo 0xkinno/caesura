@@ -1,0 +1,168 @@
+{
+  "meetingHours": 97.4,
+  "question": "P(silence lasts at least 4 s more | it has already lasted t s)",
+  "all": {
+    "silences": 30106,
+    "byElapsed": [
+      {
+        "elapsedS": 1.2,
+        "silencesReaching": 14412,
+        "perHour": 147.9,
+        "pLastsFourMore": 0.109
+      },
+      {
+        "elapsedS": 1.6,
+        "silencesReaching": 9679,
+        "perHour": 99.4,
+        "pLastsFourMore": 0.144
+      },
+      {
+        "elapsedS": 2,
+        "silencesReaching": 6963,
+        "perHour": 71.5,
+        "pLastsFourMore": 0.178
+      },
+      {
+        "elapsedS": 2.4,
+        "silencesReaching": 5235,
+        "perHour": 53.7,
+        "pLastsFourMore": 0.214
+      },
+      {
+        "elapsedS": 3,
+        "silencesReaching": 3736,
+        "perHour": 38.4,
+        "pLastsFourMore": 0.253
+      },
+      {
+        "elapsedS": 4,
+        "silencesReaching": 2391,
+        "perHour": 24.5,
+        "pLastsFourMore": 0.312
+      }
+    ]
+  },
+  "train": {
+    "silences": 23946,
+    "byElapsed": [
+      {
+        "elapsedS": 1.2,
+        "silencesReaching": 11499,
+        "perHour": 118,
+        "pLastsFourMore": 0.104
+      },
+      {
+        "elapsedS": 1.6,
+        "silencesReaching": 7748,
+        "perHour": 79.5,
+        "pLastsFourMore": 0.137
+      },
+      {
+        "elapsedS": 2,
+        "silencesReaching": 5541,
+        "perHour": 56.9,
+        "pLastsFourMore": 0.169
+      },
+      {
+        "elapsedS": 2.4,
+        "silencesReaching": 4163,
+        "perHour": 42.7,
+        "pLastsFourMore": 0.202
+      },
+      {
+        "elapsedS": 3,
+        "silencesReaching": 2962,
+        "perHour": 30.4,
+        "pLastsFourMore": 0.24
+      },
+      {
+        "elapsedS": 4,
+        "silencesReaching": 1867,
+        "perHour": 19.2,
+        "pLastsFourMore": 0.302
+      }
+    ]
+  },
+  "dev": {
+    "silences": 3442,
+    "byElapsed": [
+      {
+        "elapsedS": 1.2,
+        "silencesReaching": 1511,
+        "perHour": 15.5,
+        "pLastsFourMore": 0.124
+      },
+      {
+        "elapsedS": 1.6,
+        "silencesReaching": 989,
+        "perHour": 10.2,
+        "pLastsFourMore": 0.17
+      },
+      {
+        "elapsedS": 2,
+        "silencesReaching": 736,
+        "perHour": 7.6,
+        "pLastsFourMore": 0.207
+      },
+      {
+        "elapsedS": 2.4,
+        "silencesReaching": 556,
+        "perHour": 5.7,
+        "pLastsFourMore": 0.254
+      },
+      {
+        "elapsedS": 3,
+        "silencesReaching": 388,
+        "perHour": 4,
+        "pLastsFourMore": 0.307
+      },
+      {
+        "elapsedS": 4,
+        "silencesReaching": 275,
+        "perHour": 2.8,
+        "pLastsFourMore": 0.316
+      }
+    ]
+  },
+  "test": {
+    "silences": 2718,
+    "byElapsed": [
+      {
+        "elapsedS": 1.2,
+        "silencesReaching": 1402,
+        "perHour": 14.4,
+        "pLastsFourMore": 0.131
+      },
+      {
+        "elapsedS": 1.6,
+        "silencesReaching": 942,
+        "perHour": 9.7,
+        "pLastsFourMore": 0.179
+      },
+      {
+        "elapsedS": 2,
+        "silencesReaching": 686,
+        "perHour": 7,
+        "pLastsFourMore": 0.22
+      },
+      {
+        "elapsedS": 2.4,
+        "silencesReaching": 516,
+        "perHour": 5.3,
+        "pLastsFourMore": 0.267
+      },
+      {
+        "elapsedS": 3,
+        "silencesReaching": 386,
+        "perHour": 4,
+        "pLastsFourMore": 0.306
+      },
+      {
+        "elapsedS": 4,
+        "silencesReaching": 249,
+        "perHour": 2.6,
+        "pLastsFourMore": 0.386
+      }
+    ]
+  }
+}

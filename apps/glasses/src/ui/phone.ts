@@ -152,6 +152,35 @@ export function mountPhoneUi(root: HTMLElement, ctx: PhoneContext): () => void {
     cal.addEventListener('change', () => ctx.settings.update({ calendarUrl: cal.value.trim() }))
     body.push(cal, el('p', {}, 'During an event, holding starts before anyone speaks and away notes carry the real end time.'))
 
+    // --- real account test
+    if (st === 'ready') {
+      body.push(el('h2', {}, 'Test on your real account'))
+      body.push(el('p', {}, 'Sends one plain message to a chat you choose, from your own account, so you can see the real thing work. You can retract it for everyone straight away.'))
+      const sel = el('select', { 'aria-label': 'Chat for the test message', style: 'width:100%;font:inherit;padding:12px;border-radius:12px;margin:6px 0;background:var(--surface);color:inherit;border:1px solid transparent' }) as HTMLSelectElement
+      for (const c of chats) sel.append(el('option', { value: c.id }, c.title))
+      const txt = el('input', { type: 'text', 'aria-label': 'Test message text', value: 'CAESURA test message, please ignore' }) as HTMLInputElement
+      const out = el('p', { role: 'status' }, '')
+      const send = el('button', {}, 'Send the test message')
+      let lastSent: { chatId: string; id: number } | null = null
+      send.addEventListener('click', () => {
+        if (!sel.value) { out.textContent = 'Pick a chat first.'; return }
+        out.textContent = 'Sending...'
+        void ctx.hub.send({ chatId: sel.value, text: txt.value.slice(0, 200), replyTo: 0, randomId: `setup-${Date.now()}` }).then((r) => {
+          lastSent = { chatId: sel.value, id: r.id }
+          out.textContent = `Sent. Telegram message id ${r.id}, at ${new Date().toLocaleTimeString()}.`
+          ctx.controller.log('real-send', `chat ${sel.value}, message ${r.id}`)
+          retract.removeAttribute('disabled')
+        }).catch((e: Error) => { out.textContent = `Not sent: ${e.message}` })
+      })
+      const retract = el('button', { class: 'alt', disabled: 'true' }, 'Retract it for everyone')
+      retract.addEventListener('click', () => {
+        if (!lastSent) return
+        const l = lastSent
+        void ctx.hub.revoke(l.chatId, [l.id]).then(() => { out.textContent = `Retracted message ${l.id} for everyone.`; ctx.controller.log('real-retract', `message ${l.id}`); retract.setAttribute('disabled', 'true') }).catch((e: Error) => { out.textContent = `Could not retract: ${e.message}` })
+      })
+      body.push(sel, txt, el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin:8px 0' }, send, retract), out)
+    }
+
     // --- live
     body.push(el('h2', {}, 'Right now'))
     if (view) {

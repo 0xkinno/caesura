@@ -124,6 +124,12 @@ describe('account adapter contract', () => {
     expect(gram.calls.find((c) => c.fn === 'markAsRead')!.args).toEqual([{ peer: 'dispatch' }, 5])
   })
 
+  it('a plain message (replyTo 0) is sent without a reply header', async () => {
+    const { gram, a } = await mk()
+    await a.send({ chatId: '555', text: 'hi', replyTo: 0, randomId: 'r' })
+    expect(gram.calls.find((c) => c.fn === 'sendMessage')!.args[1]).toEqual({ message: 'hi' })
+  })
+
   it('row 3 on the real adapter: a send that never answers becomes Unknown and is never retried', async () => {
     const { gram, a } = await mk()
     gram.hang = true
