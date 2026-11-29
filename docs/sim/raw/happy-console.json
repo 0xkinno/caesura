@@ -1,142 +1,142 @@
 [
  {
-  "t": 9.03,
-  "msg": "[caesura] segment: 10.14-16.20 unknown"
+  "t": 5.38,
+  "msg": "[caesura] held: Hana in Dispatch"
  },
  {
-  "t": 9.27,
+  "t": 9.04,
+  "msg": "[caesura] segment: 3.00-9.06 unknown"
+ },
+ {
+  "t": 9.29,
   "msg": "[caesura] phase: IDLE to TALKING"
  },
  {
-  "t": 11.83,
-  "msg": "[caesura] held: Hana in Dispatch"
- },
- {
-  "t": 13.17,
-  "msg": "[caesura] segment: 16.59-20.49 unknown"
- },
- {
-  "t": 15.73,
+  "t": 9.41,
   "msg": "[caesura] held: Sam in Dispatch"
  },
  {
-  "t": 19.52,
-  "msg": "[caesura] segment: 20.79-26.67 unknown"
+  "t": 13.46,
+  "msg": "[caesura] segment: 9.42-13.35 unknown"
  },
  {
-  "t": 20.74,
+  "t": 14.44,
   "msg": "[caesura] held: Omar in Dispatch"
  },
  {
-  "t": 23.18,
-  "msg": "[caesura] segment: 27.18-30.45 unknown"
- },
- {
-  "t": 24.27,
+  "t": 17.86,
   "msg": "[caesura] held: Hana in Dispatch"
  },
  {
-  "t": 24.89,
-  "msg": "[caesura] release: TALKING silence 1920 ms, threshold 1900 ms, roles unknown"
+  "t": 19.58,
+  "msg": "[caesura] segment: 13.65-19.53 unknown"
  },
  {
-  "t": 24.89,
+  "t": 20.8,
+  "msg": "[caesura] segment: 20.04-20.88 unknown"
+ },
+ {
+  "t": 23.36,
+  "msg": "[caesura] segment: 21.09-23.31 unknown"
+ },
+ {
+  "t": 24.7,
+  "msg": "[caesura] release: TALKING silence 1500 ms, threshold 1500 ms, roles unknown"
+ },
+ {
+  "t": 24.7,
   "msg": "[caesura] phase: TALKING to PAUSE"
  },
  {
-  "t": 25.37,
+  "t": 25.44,
   "msg": "[caesura] phase: PAUSE to TALKING"
  },
  {
-  "t": 29.03,
-  "msg": "[caesura] segment: 32.76-36.15 unknown"
+  "t": 28.97,
+  "msg": "[caesura] segment: 25.62-28.98 unknown"
  },
  {
-  "t": 32.57,
-  "msg": "[caesura] segment: 36.60-39.81 unknown"
- },
- {
-  "t": 33.92,
-  "msg": "[caesura] release: TALKING silence 1590 ms, threshold 1575 ms, roles unknown"
- },
- {
-  "t": 33.92,
-  "msg": "[caesura] phase: TALKING to PAUSE"
- },
- {
-  "t": 34.77,
-  "msg": "[caesura] undo: sending to Dispatch in 4 s: Send it to gate 2"
- },
- {
-  "t": 35.13,
-  "msg": "[caesura] phase: PAUSE to TALKING"
- },
- {
-  "t": 36.35,
+  "t": 29.95,
   "msg": "[caesura] held: Sam in Dispatch"
  },
  {
-  "t": 36.35,
+  "t": 29.95,
   "msg": "[caesura] pip: ! Omar: Truck 4 is at the wrong gate, can you check?"
  },
  {
-  "t": 38.79,
-  "msg": "[caesura] refused: NEW_MESSAGE: Changed: a newer message arrived. Review."
+  "t": 32.63,
+  "msg": "[caesura] segment: 29.40-32.67 unknown"
  },
  {
-  "t": 40.01,
-  "msg": "[caesura] read-receipt: Omar in Dispatch, up to 8804"
- },
- {
-  "t": 42.32,
-  "msg": "[caesura] held: Hana in Dispatch"
- },
- {
-  "t": 45.61,
-  "msg": "[caesura] segment: 47.19-52.86 unknown"
- },
- {
-  "t": 47.44,
-  "msg": "[caesura] segment: 53.28-54.78 unknown"
- },
- {
-  "t": 49.27,
-  "msg": "[caesura] held: Sam in Dispatch"
- },
- {
-  "t": 49.27,
-  "msg": "[caesura] pip: ! 2 priority messages"
- },
- {
-  "t": 50.98,
-  "msg": "[caesura] segment: 55.17-58.17 unknown"
- },
- {
-  "t": 52.32,
+  "t": 33.85,
   "msg": "[caesura] release: TALKING silence 1590 ms, threshold 1575 ms, roles unknown"
  },
  {
-  "t": 52.32,
+  "t": 33.85,
   "msg": "[caesura] phase: TALKING to PAUSE"
  },
  {
-  "t": 53.29,
+  "t": 34.7,
+  "msg": "[caesura] undo: sending to Dispatch in 4 s: Send it to gate 2"
+ },
+ {
+  "t": 38.73,
+  "msg": "[caesura] sent: to Dispatch, message 8805"
+ },
+ {
+  "t": 38.73,
+  "msg": "[caesura] read-receipt: Omar in Dispatch, up to 8802"
+ },
+ {
+  "t": 44.95,
+  "msg": "[caesura] held: Hana in Dispatch"
+ },
+ {
+  "t": 44.95,
+  "msg": "[caesura] pip: ! Hana: Photos of the damaged pallet are in the folder"
+ },
+ {
+  "t": 45.93,
+  "msg": "[caesura] segment: 40.05-45.84 unknown"
+ },
+ {
+  "t": 47.76,
+  "msg": "[caesura] segment: 46.14-47.64 unknown"
+ },
+ {
+  "t": 49.96,
+  "msg": "[caesura] held: Sam in Dispatch"
+ },
+ {
+  "t": 51.06,
+  "msg": "[caesura] segment: 48.00-51.00 unknown"
+ },
+ {
+  "t": 52.28,
+  "msg": "[caesura] release: TALKING silence 1500 ms, threshold 1500 ms, roles unknown"
+ },
+ {
+  "t": 52.28,
+  "msg": "[caesura] phase: TALKING to PAUSE"
+ },
+ {
+  "t": 53.38,
   "msg": "[caesura] phase: PAUSE to TALKING"
  },
  {
-  "t": 55.12,
-  "msg": "[caesura] segment: 60.66-62.31 unknown"
+  "t": 55.09,
+  "msg": "[caesura] segment: 53.49-55.17 unknown"
  },
  {
-  "t": 71.22,
+  "t": 71.32,
   "msg": "[caesura] phase: TALKING to AFTER"
  },
  {
-  "t": 71.22,
-  "msg": "[caesura] after: 7 messages, 2 need you"
+  "t": 71.32,
+  "msg": "[caesura] after: 2 messages, 1 need you"
  },
  {
-  "t": 72.45,
-  "msg": "[caesura] read-receipt: Sam in Dispatch, up to 8806"
+  "t": 72.42,
+  "msg": "[caesura] read-receipt: Sam in Dispatch, up to 8807"
  }
 ]

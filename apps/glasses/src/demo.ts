@@ -30,14 +30,15 @@ export function makeDemo() {
 export function armDemoScript(controller: Controller, tg: FakeTelegram, onStart?: () => void): () => void {
   let started = false
   const timers: ReturnType<typeof setTimeout>[] = []
-  const off = controller.subscribe((v) => {
-    // first spoken word, not the first closed segment, so the script stays in step with the clip
-    if (started || !v.engine.inSpeech) return
+  // poll: the controller only notifies on state changes, and the script must start at the first spoken word
+  const poll = setInterval(() => {
+    if (started || !controller.view().engine.inSpeech) return
     started = true
+    clearInterval(poll)
     onStart?.()
     for (const m of DEMO_MESSAGES) timers.push(setTimeout(() => tg.post(DEMO_CHAT.id, m.sender, m.text, m.opts), m.at * 1000))
-  })
-  return () => { off(); timers.forEach(clearTimeout) }
+  }, 50)
+  return () => { clearInterval(poll); timers.forEach(clearTimeout) }
 }
 
 /** For the refusal capture: a new message lands 1.5 s after the wearer taps, inside the 4 second undo. */

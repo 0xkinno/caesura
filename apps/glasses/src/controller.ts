@@ -306,7 +306,7 @@ export class Controller {
       this.openItem(res.item, false)
       return
     }
-    if (res.breakthrough && res.pipNow && !res.muted) this.showPip(res.item, res.pipSuppressed)
+    if (res.breakthrough && res.pipNow && !res.muted) this.showPip(res.item, res.pipSuppressed, m)
     this.syncWaiting()
     this.render()
   }
@@ -325,10 +325,11 @@ export class Controller {
     this.syncWaiting()
   }
 
-  private showPip(item: HeldItem | null, suppressed: number) {
+  private showPip(item: HeldItem | null, suppressed: number, m: TgMessage) {
     if (!item) return
     const tag = item.breakthrough === 'vip' ? ' (VIP)' : ''
-    this.pip = suppressed > 0 ? `! ${suppressed + 1} priority messages` : `! ${item.sender}${tag}: ${item.text}`
+    // the pip shows the message that just arrived, not the best message of the merged card
+    this.pip = suppressed > 0 ? `! ${suppressed + 1} priority messages` : `! ${m.senderName}${tag}: ${m.text}`
     this.pipMsgs++
     this.log('pip', this.pip)
     if (this.pipTimer) this.clock.clearTimeout(this.pipTimer)

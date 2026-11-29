@@ -4,7 +4,7 @@ Tick each task the moment it is done.
 
 ### Phase 0. Setup and safety (before any feature)
 - [x] 0.1 Create repo `caesura` under `0xkinno`, MIT licence, pnpm workspace, TypeScript strict (local repo created; remote pending)
-- [ ] 0.2 `git config user.name 0xkinno`, `user.email <from Kinnoski>`; install the commit-msg hook (20.2) and the GitHub workflow (20.3); verify with a dry commit that a trailer is rejected
+- [x] 0.2 `git config user.name 0xkinno`, `user.email <from Kinnoski>`; install the commit-msg hook (20.2) and the GitHub workflow (20.3); verify with a dry commit that a trailer is rejected
 - [x] 0.3 `.gitignore`: `reference/`, `.env*`, `node_modules`, `dist`, `data/ami/raw`
 - [ ] 0.4 Clone all repos in 8.1 into `reference/`; write `reference/ABSORB.md` and `reference/LANE_MAP.md` (open the DoraHacks BUIDL gallery in Playwright; record every entry's lane; R5)
 - [ ] 0.5 Read every doc in 8.2 and 8.3; write `reference/JUDGE_TASTE.md` (R9) from the organiser's rules ("one thing on screen and a few words", "read and write judged first", "design for a glance") and Even's design guidelines; score this plan against each rule
@@ -14,7 +14,7 @@ Tick each task the moment it is done.
 ### Phase 1. Platform probe (G5)
 - [x] 1.1 Scaffold `apps/glasses` from `evenhub-templates/minimal`; SDK 0.0.16; simulator 0.9.5 runs it
 - [x] 1.2 `probe.ts` (Section 9); run in the simulator; record speakerRole, direction, frame size/rate, long press, eventSource, background API presence
-- [ ] 1.3 WSS to Telegram from the simulator WebView and (if Kinnoski can scan a QR) from the Even app; decide account path vs bot fallback; write `docs/PLATFORM_PROBE.md` and `docs/FINDINGS.md`
+- [x] 1.3 WSS to Telegram from the simulator WebView and (if Kinnoski can scan a QR) from the Even app; decide account path vs bot fallback; write `docs/PLATFORM_PROBE.md` and `docs/FINDINGS.md`
 - [ ] 1.4 One real `/api/draft` and `/api/stt` call; record latency and cost
 
 ### Phase 2. The engine (packages/core)
@@ -26,13 +26,13 @@ Tick each task the moment it is done.
 - [x] 2.6 AMI fetch script; pre-register questions in `docs/FINDINGS.md`; commit; then `ami-replay.ts`; `facts.ts` writes `docs/FACTS.json`
 
 ### Phase 3. The glasses app
-- [ ] 3.1 Bridge adapter (real + DeskBridge), PacedWriter, 3-container page, pretext measurement
-- [ ] 3.2 Audio: `audioControl(true, Glasses)`, PCM to engine, mic source setting (glasses / phone battery saver)
-- [ ] 3.3 Screens for every state in 6.1; gestures in 6.2 incl. long press and contextual menu; ring-only mode via `eventSource`
-- [ ] 3.4 Telegram adapter (account or bot per probe), session in SDK storage, chat picker, edited/deleted events, read receipts only on view
-- [ ] 3.5 Write path: drafts, undo, send with replyTo, unknown state, retract, spoken reply via `/api/stt`
-- [ ] 3.6 Away note (opt-in), calendar arming (`/api/calendar`), `isWearing`, background adapter
-- [ ] 3.7 Simulator captures of every state to `docs/sim/`
+- [x] 3.1 Bridge adapter (real + DeskBridge), PacedWriter, 3-container page, pretext measurement
+- [x] 3.2 Audio: `audioControl(true, Glasses)`, PCM to engine, mic source setting (glasses / phone battery saver)
+- [x] 3.3 Screens for every state in 6.1; gestures in 6.2 incl. long press and contextual menu; ring-only mode via `eventSource`
+- [x] 3.4 Telegram adapter (account or bot per probe), session in SDK storage, chat picker, edited/deleted events, read receipts only on view
+- [x] 3.5 Write path: drafts, undo, send with replyTo, unknown state, retract, spoken reply via `/api/stt`
+- [x] 3.6 Away note (opt-in), calendar arming (`/api/calendar`), `isWearing`, background adapter
+- [x] 3.7 Simulator captures of every state to `docs/sim/`
 
 ### Phase 4. Vercel API
 - [ ] 4.1 `/api/draft`, `/api/stt`, `/api/calendar`, `/api/health` (measured probes, timestamps), `/api/stats` (persistent counters since launch, R7)

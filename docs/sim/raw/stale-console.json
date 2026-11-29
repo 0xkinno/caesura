@@ -1,0 +1,90 @@
+[
+ {
+  "t": 5.39,
+  "msg": "[caesura] held: Hana in Dispatch"
+ },
+ {
+  "t": 9.06,
+  "msg": "[caesura] segment: 10.17-16.23 unknown"
+ },
+ {
+  "t": 9.3,
+  "msg": "[caesura] phase: IDLE to TALKING"
+ },
+ {
+  "t": 9.42,
+  "msg": "[caesura] held: Sam in Dispatch"
+ },
+ {
+  "t": 13.33,
+  "msg": "[caesura] segment: 16.62-20.52 unknown"
+ },
+ {
+  "t": 14.43,
+  "msg": "[caesura] held: Omar in Dispatch"
+ },
+ {
+  "t": 17.97,
+  "msg": "[caesura] held: Hana in Dispatch"
+ },
+ {
+  "t": 19.55,
+  "msg": "[caesura] segment: 20.82-26.70 unknown"
+ },
+ {
+  "t": 23.09,
+  "msg": "[caesura] segment: 27.21-30.48 unknown"
+ },
+ {
+  "t": 24.92,
+  "msg": "[caesura] release: TALKING silence 1920 ms, threshold 1900 ms, roles unknown"
+ },
+ {
+  "t": 24.92,
+  "msg": "[caesura] phase: TALKING to PAUSE"
+ },
+ {
+  "t": 25.41,
+  "msg": "[caesura] phase: PAUSE to TALKING"
+ },
+ {
+  "t": 29.07,
+  "msg": "[caesura] segment: 32.79-36.18 unknown"
+ },
+ {
+  "t": 29.92,
+  "msg": "[caesura] held: Sam in Dispatch"
+ },
+ {
+  "t": 29.92,
+  "msg": "[caesura] pip: ! Sam: URGENT: customs hold on container 7, need your approval"
+ },
+ {
+  "t": 32.61,
+  "msg": "[caesura] segment: 36.57-39.84 unknown"
+ },
+ {
+  "t": 34.19,
+  "msg": "[caesura] release: TALKING silence 1590 ms, threshold 1575 ms, roles unknown"
+ },
+ {
+  "t": 34.19,
+  "msg": "[caesura] phase: TALKING to PAUSE"
+ },
+ {
+  "t": 35.05,
+  "msg": "[caesura] undo: sending to Dispatch in 4 s: Send it to gate 2"
+ },
+ {
+  "t": 36.63,
+  "msg": "[caesura] held: Omar in Dispatch"
+ },
+ {
+  "t": 39.07,
+  "msg": "[caesura] refused: NEW_MESSAGE: Changed: a newer message arrived. Review."
+ },
+ {
+  "t": 39.8,
+  "msg": "[caesura] phase: PAUSE to TALKING"
+ }
+]

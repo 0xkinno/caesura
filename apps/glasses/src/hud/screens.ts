@@ -101,7 +101,7 @@ export function renderFrame(screen: Screen, overlay: Overlay = {}): Frame {
       while (lines.length < 7) lines.push('')
       lines.push(screen.card ? hint() : 'double tap to close')
       card = lines.slice(0, 8).join('\n')
-      status = status || heldLine(0)
+      status = status || heldLine(screen.total)
       break
     }
     case 'undo': {

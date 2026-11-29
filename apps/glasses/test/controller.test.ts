@@ -189,6 +189,8 @@ describe('what always gets through', () => {
     r.tg.post('dispatch', 'Omar', 'call me now')
     await settle()
     expect(r.contents().pip).toBe('! Omar (VIP): call me now')
+    r.tg.post('dispatch', 'Sam', 'a later aside')
+    await settle()
     expect(r.contents().card).toBe('')
     for (let i = 0; i < 19; i++) r.tg.post('dispatch', 'Omar', `again ${i}`)
     await settle()
