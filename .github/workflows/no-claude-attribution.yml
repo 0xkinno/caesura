@@ -1,0 +1,37 @@
+name: no-ai-attribution
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check authorship
+        env:
+          RANGE_PR: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+          RANGE_PUSH: ${{ github.event.before }}..${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+          rng = os.environ["RANGE_PR"] if os.environ["EVENT"] == "pull_request" else os.environ["RANGE_PUSH"]
+          if rng.startswith("0000000000000000000000000000000000000000"):
+              rng = "HEAD"
+          revs = subprocess.run(["git", "rev-list", rng], capture_output=True, text=True).stdout.split()
+          bad = re.compile(r"claude|anthropic|noreply@anthropic\.com|co-authored-by:.*(claude|anthropic)|claude-session:|generated with.*claude code", re.I)
+          fail = False
+          for r in revs:
+              out = subprocess.run(["git", "show", "-s", "--format=%an%n%ae%n%cn%n%ce%n%B", r], capture_output=True, text=True).stdout
+              if bad.search(out):
+                  print("Blocked commit", r); fail = True
+          sys.exit(1 if fail else 0)
+          PY
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/scan-names.sh

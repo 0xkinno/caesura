@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+if grep -Eiq '^(co-authored-by:.*(claude|anthropic)|claude-session:|.*generated with.*claude code)' "$1"; then
+  echo "Blocked: AI attribution in commit message."; exit 1; fi

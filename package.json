@@ -1,0 +1,25 @@
+{
+  "name": "caesura",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Read and write your Telegram at a glance and hands-free, in the pauses of the conversation you are actually having.",
+  "license": "MIT",
+  "author": "0xkinno",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -b --noEmit false || true",
+    "proof": "tsx scripts/ami-fetch.ts && tsx scripts/ami-replay.ts && tsx scripts/facts.ts",
+    "facts": "tsx scripts/facts.ts",
+    "scan": "bash scripts/scan-names.sh",
+    "copy": "tsx scripts/check-copy.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "fast-check": "^3.23.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  }
+}

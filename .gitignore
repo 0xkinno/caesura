@@ -1,0 +1,15 @@
+reference/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.vercel/
+data/ami/raw/
+*.log
+.DS_Store
+coverage/
+test-results/
+playwright-report/
+*.ehpk
+.claude/
