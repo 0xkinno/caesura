@@ -37,9 +37,9 @@ SCRIPT = [
     ('self',  'Yes, please go ahead. We move about forty pallets a week through the port.', 0.35),
     ('other', 'That is good volume. For that tier the rate drops by about eight percent, and we can guarantee the loading windows in the morning.', 0.3),
     ('self',  'That works for us. Can you put the loading windows in writing?', 0.45),
-    ('other', 'Of course. I will send that over today. Is there anything else you would like to cover?', 0.25),
-    ('self',  'Just the insurance terms, and then I think we are done.', 2.2),   # a real pause follows this turn
-    ('other', 'Sure. Insurance is included up to the declared value, and anything above that is a small surcharge per shipment.', 2.4),
+    ('other', 'Of course. I will send that over today. Is there anything else you would like to cover?', 2.3),   # a short pause: a card appears and is hidden when speech resumes
+    ('self',  'Just the insurance terms, and then I think we are done.', 0.4),
+    ('other', 'Sure. Insurance is included up to the declared value, and anything above that is a small surcharge per shipment.', 7.4),   # a long pause (under the 8 s that ends a conversation): time to read, tap, send and see it confirmed
     ('self',  'Understood. That is fair.', 0.4),
     ('other', 'Then we have a deal. I will have the contract ready for you on Thursday.', 0.35),
     ('self',  'Perfect. Thank you for your time.', 2.5),
@@ -58,7 +58,7 @@ for role, text, gap in SCRIPT:
     out.append(x + room(len(x)))
     segments.append({'role': role, 'start': round(t, 3), 'end': round(t + len(x) / SR, 3), 'text': text})
     t += len(x) / SR
-out.append(room(int(SR * 6.5)))
+out.append(room(int(SR * 11)))
 audio = np.concatenate(out)
 pcm = np.clip(audio, -1, 1)
 pcm = (pcm * 32767).astype(np.int16)

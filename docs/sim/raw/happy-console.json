@@ -1,0 +1,142 @@
+[
+ {
+  "t": 9.03,
+  "msg": "[caesura] segment: 10.14-16.20 unknown"
+ },
+ {
+  "t": 9.27,
+  "msg": "[caesura] phase: IDLE to TALKING"
+ },
+ {
+  "t": 11.83,
+  "msg": "[caesura] held: Hana in Dispatch"
+ },
+ {
+  "t": 13.17,
+  "msg": "[caesura] segment: 16.59-20.49 unknown"
+ },
+ {
+  "t": 15.73,
+  "msg": "[caesura] held: Sam in Dispatch"
+ },
+ {
+  "t": 19.52,
+  "msg": "[caesura] segment: 20.79-26.67 unknown"
+ },
+ {
+  "t": 20.74,
+  "msg": "[caesura] held: Omar in Dispatch"
+ },
+ {
+  "t": 23.18,
+  "msg": "[caesura] segment: 27.18-30.45 unknown"
+ },
+ {
+  "t": 24.27,
+  "msg": "[caesura] held: Hana in Dispatch"
+ },
+ {
+  "t": 24.89,
+  "msg": "[caesura] release: TALKING silence 1920 ms, threshold 1900 ms, roles unknown"
+ },
+ {
+  "t": 24.89,
+  "msg": "[caesura] phase: TALKING to PAUSE"
+ },
+ {
+  "t": 25.37,
+  "msg": "[caesura] phase: PAUSE to TALKING"
+ },
+ {
+  "t": 29.03,
+  "msg": "[caesura] segment: 32.76-36.15 unknown"
+ },
+ {
+  "t": 32.57,
+  "msg": "[caesura] segment: 36.60-39.81 unknown"
+ },
+ {
+  "t": 33.92,
+  "msg": "[caesura] release: TALKING silence 1590 ms, threshold 1575 ms, roles unknown"
+ },
+ {
+  "t": 33.92,
+  "msg": "[caesura] phase: TALKING to PAUSE"
+ },
+ {
+  "t": 34.77,
+  "msg": "[caesura] undo: sending to Dispatch in 4 s: Send it to gate 2"
+ },
+ {
+  "t": 35.13,
+  "msg": "[caesura] phase: PAUSE to TALKING"
+ },
+ {
+  "t": 36.35,
+  "msg": "[caesura] held: Sam in Dispatch"
+ },
+ {
+  "t": 36.35,
+  "msg": "[caesura] pip: ! Omar: Truck 4 is at the wrong gate, can you check?"
+ },
+ {
+  "t": 38.79,
+  "msg": "[caesura] refused: NEW_MESSAGE: Changed: a newer message arrived. Review."
+ },
+ {
+  "t": 40.01,
+  "msg": "[caesura] read-receipt: Omar in Dispatch, up to 8804"
+ },
+ {
+  "t": 42.32,
+  "msg": "[caesura] held: Hana in Dispatch"
+ },
+ {
+  "t": 45.61,
+  "msg": "[caesura] segment: 47.19-52.86 unknown"
+ },
+ {
+  "t": 47.44,
+  "msg": "[caesura] segment: 53.28-54.78 unknown"
+ },
+ {
+  "t": 49.27,
+  "msg": "[caesura] held: Sam in Dispatch"
+ },
+ {
+  "t": 49.27,
+  "msg": "[caesura] pip: ! 2 priority messages"
+ },
+ {
+  "t": 50.98,
+  "msg": "[caesura] segment: 55.17-58.17 unknown"
+ },
+ {
+  "t": 52.32,
+  "msg": "[caesura] release: TALKING silence 1590 ms, threshold 1575 ms, roles unknown"
+ },
+ {
+  "t": 52.32,
+  "msg": "[caesura] phase: TALKING to PAUSE"
+ },
+ {
+  "t": 53.29,
+  "msg": "[caesura] phase: PAUSE to TALKING"
+ },
+ {
+  "t": 55.12,
+  "msg": "[caesura] segment: 60.66-62.31 unknown"
+ },
+ {
+  "t": 71.22,
+  "msg": "[caesura] phase: TALKING to AFTER"
+ },
+ {
+  "t": 71.22,
+  "msg": "[caesura] after: 7 messages, 2 need you"
+ },
+ {
+  "t": 72.45,
+  "msg": "[caesura] read-receipt: Sam in Dispatch, up to 8806"
+ }
+]

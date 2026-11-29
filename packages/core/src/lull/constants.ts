@@ -17,6 +17,11 @@ export const WARMUP_WINDOWS = 10
 export const MIN_DB = -96
 /** Voiced consecutive windows needed to open a speech segment. */
 export const OPEN_WINDOWS = 3
+/**
+ * Consecutive voiced windows that hide a shown card. Two, not one: tapping the glasses makes a click the
+ * microphone hears, and a single window of it must not hide the wearer's own screen. Still well inside 250 ms.
+ */
+export const COLLAPSE_WINDOWS = 2
 /** Silence needed to close a speech segment. */
 export const HANGOVER_MS = 200
 /** Zero-crossing rate range of voiced speech at 16 kHz. */

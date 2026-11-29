@@ -39,6 +39,8 @@ export interface ControllerDeps {
   clock?: Clock
   faults?: Partial<Faults>
   random?: () => string
+  /** Called for every audit record (the simulator console and the desk both listen). */
+  onLog?: (a: AuditRecord) => void
   /** Writer pacing. Production uses the defaults; tests run unpaced. */
   hud?: { minGapMs?: number; now?: () => number; sleep?: (ms: number) => Promise<void> }
 }
@@ -122,6 +124,10 @@ export class Controller {
   private started = false
   private lastHeldWhileHolding = 0
   private resultTimer: unknown = null
+  /** A Sent or Retracted confirmation that completed while the screen was hidden; shown in the next pause. */
+  private pendingResult: Screen | null = null
+  /** The conversation ended while the wearer was mid-send or speaking a reply: the summary waits its turn. */
+  private afterPending = false
   /** audio wall time of the most recent window, to time collapses */
   private lastWindowWall = 0
 
@@ -246,6 +252,7 @@ export class Controller {
     switch (ev.kind) {
       case 'segment':
         this.segments.push(ev.seg)
+        this.d.onLog?.({ t: this.clock.now(), kind: 'segment', detail: `${(ev.seg.startMs / 1000).toFixed(2)}-${(ev.seg.endMs / 1000).toFixed(2)} ${ev.seg.role}` })
         break
       case 'release':
         this.marks.push({ kind: 'release', atMs: ev.atMs })
@@ -336,8 +343,10 @@ export class Controller {
   private shownView(i: HeldItem): ChatView {
     return { chatId: i.chatId, msgId: i.msgId, lastMsgIdInChat: Math.max(this.chatTip.get(i.chatId) ?? 0, i.lastMsgIdInChat, i.msgId), editDate: i.editedAt ?? null, deleted: false }
   }
+  /** A draft belongs to the message being answered, so a merged card whose best message changes gets a fresh one. */
+  private draftKey(i: HeldItem): string { return `${i.id}:${i.msgId}` }
   private optionsFor(i: HeldItem): ReplyOption[] {
-    const dr = this.drafts.get(i.id)
+    const dr = this.drafts.get(this.draftKey(i))
     return buildOptions({ messageText: i.text, draft: dr?.text ?? null, calendarEndHHMM: this.calendarEndLabel() }).options
   }
   private calendarEndLabel(): string | null {
@@ -350,12 +359,13 @@ export class Controller {
     const ph = this.engine.phase
     if (ph !== 'TALKING' && ph !== 'PAUSE') return
     const it = this.pickNext()
-    if (!it || this.drafts.has(it.id)) return
-    this.drafts.set(it.id, { text: null, done: false })
+    if (!it || this.drafts.has(this.draftKey(it))) return
+    const key = this.draftKey(it)
+    this.drafts.set(key, { text: null, done: false })
     const prior = (this.chatLines.get(it.chatId) ?? []).slice(0, -1).slice(-3)
     void this.api.draft({ message: it.text, prior }).then((r) => {
-      this.drafts.set(it.id, { text: r.text, done: true })
-      if (this.ui.k === 'card' && this.ui.itemId === it.id && !this.ui.touched) {
+      this.drafts.set(key, { text: r.text, done: true })
+      if (this.ui.k === 'card' && this.ui.itemId === it.id && !this.ui.touched && it.msgId === (this.queue.items.find((x) => x.id === it.id)?.msgId ?? -1)) {
         this.ui = { ...this.ui, opts: this.optionsFor(it) }
         this.render()
       }
@@ -369,6 +379,12 @@ export class Controller {
 
   private onRelease() {
     if (!this.settings.value.holding) return
+    if (this.pendingResult) {
+      const r = this.pendingResult
+      this.pendingResult = null
+      this.showResult(r)
+      return
+    }
     const it = this.pickNext()
     if (!it) {
       this.engine = control(this.engine, { type: 'card-done' }, this.audioMs).state
@@ -422,6 +438,13 @@ export class Controller {
   }
 
   private onAfter() {
+    const busy = this.ui.k === 'result' || this.ui.k === 'listening' || this.ui.k === 'transcript'
+    if (busy && this.visible) {
+      this.afterPending = true
+      this.log('after', 'deferred: a send or a reply is in progress')
+      return
+    }
+    this.afterPending = false
     const sum = this.queue.summary(this.clock.now())
     const ready = this.queue.ready(this.clock.now())
     const away = this.audit.filter((a) => a.kind === 'away-note' && a.t >= this.clock.now() - 3_600_000).length
@@ -801,6 +824,12 @@ export class Controller {
   }
 
   private showResult(screen: Screen, ms: number = RESULT_MS) {
+    // never put a confirmation in the wearer's eye while a conversation is going; keep it for the next pause
+    if (!this.visible && this.inConversation() && (screen.mode === 'sent' || screen.mode === 'retracted')) {
+      this.pendingResult = screen
+      this.render()
+      return
+    }
     this.ui = { k: 'result', screen, until: this.clock.now() + ms }
     this.visible = true
     if (this.resultTimer) this.clock.clearTimeout(this.resultTimer)
@@ -814,6 +843,7 @@ export class Controller {
     this.ui = { k: 'none' }
     this.visible = false
     this.render()
+    if (this.afterPending && this.engine.phase === 'AFTER') this.onAfter()
   }
 
   // ---------------------------------------------------------------- menu
@@ -985,7 +1015,9 @@ export class Controller {
   }
 
   log(kind: string, detail: string) {
-    this.audit.push({ t: this.clock.now(), kind, detail })
+    const rec = { t: this.clock.now(), kind, detail }
+    this.d.onLog?.(rec)
+    this.audit.push(rec)
     if (this.audit.length > 400) this.audit.shift()
     this.notify()
   }

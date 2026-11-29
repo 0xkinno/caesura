@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:17:33.321Z",
+  "generatedAt": "2026-11-29T05:29:51.956Z",
   "what": "Real audio front end (windowing, adaptive floor, voiced test, hangover) against six generated two-voice conversations. Roles are the annotation labels.",
   "conversations": 6,
   "frameLevel": {
@@ -16,9 +16,9 @@
   "cards": {
     "releases": 17,
     "releasesStartedInsideSpeech": 0,
-    "displayMs": 36170,
-    "midSpeechMs": 3630,
-    "midSpeechRate": 0.1
+    "displayMs": 36560,
+    "midSpeechMs": 4020,
+    "midSpeechRate": 0.11
   },
   "perConversation": [
     {

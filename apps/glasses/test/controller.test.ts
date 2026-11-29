@@ -273,6 +273,20 @@ describe('the rest of the build contract', () => {
     expect(r.contents().card).toContain('While you talked:')
   })
 
+  it('AFTER waits while a send is in progress and then appears, instead of replacing the undo screen', async () => {
+    const r = await makeRig()
+    await converse(r, { post: () => r.tg.post('dispatch', 'Omar', Q1) })
+    await r.silence(2200); await settle()
+    r.bridge.emit({ kind: 'tap', source: 2 }); await settle()
+    expect(r.contents().card).toContain('Sending in')
+    await r.silence(7000); await settle() // the 8 s of silence that ends the conversation arrives mid-undo
+    expect(r.ctrl.view().engine.phase).toBe('AFTER')
+    expect(r.tg.sent).toHaveLength(1) // the send completed, and nothing replaced the screen before it did
+    expect(r.contents().card).not.toContain('While you talked')
+    r.bridge.emit({ kind: 'tap', source: 2 }); await settle() // dismiss the Sent screen
+    expect(r.ctrl.view().audit.some((a) => a.kind === 'after' && a.detail.startsWith('deferred'))).toBe(true)
+  })
+
   it('away note: opt in per chat, once per conversation, listed on the audit log', async () => {
     const r = await makeRig({ settings: { awayNoteEnabled: true, awayAfterMin: 1, chats: [{ id: 'dispatch', title: 'Dispatch', selected: true, isDirect: false, live: false, awayAllowed: true, alwaysThrough: false }] } })
     await converse(r, { post: () => r.tg.post('dispatch', 'Omar', Q1) })

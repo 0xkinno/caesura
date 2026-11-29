@@ -1,9 +1,74 @@
 # FINDINGS: questions fixed before the data was looked at
 
 This file was committed before `scripts/ami-replay.ts` was first run. Answers are appended below the line
-`## Answers` after the run; the questions and decision rules above it are never edited afterwards.
-Constants of the engine are those in `packages/core/src/lull/constants.ts` at the commit that precedes this
-file. If any constant changes after the first run, the change and the reason are logged under `## Deviations`.
+`## Answers
+
+Run: `docs/results/ami-2026-11-29.json`, 170 meetings, 678 wearer and meeting pairs, 97.4 hours of
+meetings (389.3 wearer hours), 13,521 messages at the scenario rate. Data hash `a151994a3d30`.
+The earlier runs are kept beside it and described under Deviations: `ami-2026-11-29-run1-before-fix.json`,
+`ami-2026-11-29-run2-stuck-fix.json` and `ami-2026-11-29-run3-single-window-collapse.json`.
+
+| Policy (scenario rate) | Mid-speech display rate | Seconds per hour on display while anyone spoke | Hold delay P50 / P90 | Shown by end of meeting | Cards per hour |
+|---|---|---|---|---|---|
+| baseline | 83.1% | 113.3 | 0 s / 0 s | 100% | none |
+| caesura-role (annotated roles, an upper bound) | 11.0% | 2.2 | 339 s / 1405 s | 68% | 10.0 |
+| caesura-role-noisy10 | 10.4% | 2.5 | 323 s / 1358 s | 70% | 11.6 |
+| caesura-role-noisy25 | 10.8% | 2.8 | 318 s / 1341 s | 71% | 13.1 |
+| caesura-energy (roles stripped) | 10.0% | 3.0 | 311 s / 1289 s | 74% | 14.0 |
+
+1. **Mid-speech display rate.** Baseline 83.1%. `caesura-role` 11.0%, `caesura-energy` 10.02%.
+   Expectation was below 5% for role and below 10% for energy. **Role missed its expectation.** **Energy missed
+   it too, by 0.02 points (10.02% against a 10% bar), so by the decision rule above the claim "works
+   on energy alone" is dropped.** At three times the message rate energy is 9.1% and role is 9.7%.
+   In absolute terms a message was on the display while someone spoke for 113.3 seconds per hour under the baseline and
+   2.2 (role) or 3.0 (energy) seconds per hour under CAESURA: about 53 times less exposure for the role path.
+   The remaining overlap is the display latency: a card hides 250 ms after two voiced windows in a row, and most
+   cards are hidden that way (see 5).
+2. **Value of role awareness.** The mid-speech *rate* of `caesura-role` minus `caesura-energy` is +1.01
+   percentage points, 95% interval +0.60 to +1.41 over meeting and wearer units. The interval excludes zero in the wrong
+   direction: role awareness did **not** lower the rate in replay. What it changed is the amount of interruption:
+   10.0 cards per hour instead of 14.0, and 2.2 instead of 3.0 seconds per hour on display during speech. The rate is
+   higher only because display time shrinks faster than overlap. The cost is more waiting: 42% of messages
+   reach a live card under energy, 25% under role. At three times the message rate the difference is
+   +0.53 points (interval +0.22 to +0.85).
+3. **Cost of waiting.** Median wait 339 s and 90th percentile 1405 s for `caesura-role`, because the AMI meetings are
+   dense and the budget is 3 cards per 10 minutes. 68% of messages are shown by the end of the meeting (by a card or by a
+   mid-meeting summary), 25% by a live card; the rest arrive in the summary after the conversation ends. This is
+   the price of the guarantee and it is published as such.
+4. **Missed pauses.** `missedLullRate` is 80% for `caesura-role` (57% for energy). The expectation was
+   below 50%. **Missed.** Eligible silences (3 s or longer with something waiting): 9,536. About 24 such silences occur
+   per wearer hour while the budget allows 18 cards per hour, and the exchange rule skips pauses that follow one voice
+   speaking twice. These are intended holds, not an error, but the number is a miss against the expectation and
+   stays in the README.
+5. **Useful pause rate.** 23% of releases kept their card for 4 s without speech resuming (energy 25%).
+   **Low, published as a miss and not tuned.** In dense meetings, a 1.6 s silence is followed by speech within 4 s about
+   three times out of four. Each such card is hidden within two windows, but it did appear.
+6. **Robustness to noisy roles.** With 10% flipped and 10% unknown, mid-speech rate 10.4%; with 25% and 25%, 10.8%.
+   Both are far below half of the baseline (41.6%). Yes.
+7. **Break-through.** 1.34 pips per hour at the scenario rate, 4.10 at three times the rate, never more than one
+   per 8 seconds. 84% of pip time overlaps speech, by design: named senders always get through, as a one line pip.
+8. **Head motion signal.** Not tested. It stays off and is not claimed.
+
+### Real audio front end, six generated two-voice conversations (`docs/results/vad-agreement.json`)
+
+Voice activity against a known timeline: see `docs/PROOF.md`. Cards on that audio overlapped speech 11% of the time,
+which agrees with the AMI replay above from an independent source.
+
+### Platform answers (details and commands in `docs/PLATFORM_PROBE.md`)
+
+9. `speakerRole` and `direction` in simulator 0.9.5: always `unknown` and `null` (460 of 460 frames in the
+   probe run). Role awareness is therefore not observed on the simulator and is labelled as an enhancement for
+   glasses. The energy path is what the simulator shows.
+10. Frame size and rate: 3,200 bytes (100 ms, 1,600 samples) at 10.0 events per second.
+11. `wss://` to Telegram web DCs from the simulator WebView: open for venus, pluto, aurora, vesta and flora.
+    Not verified inside the Even app.
+12. `setBackgroundState` in the published SDK 0.0.16: not exported. See `docs/FRICTION.md`.
+13. Ring event source in the simulator: cannot be injected. Tap and double tap arrive as source 1, long press as
+    source 0.
+14. `textContainerUpgrade` latency in the simulator: 2.9 ms on average over 20 writes. The hardware link is
+    far slower, so the writer paces at 120 ms.
+
+## Deviations`.
 
 ## What is replayed
 
@@ -140,6 +205,12 @@ beside it: `ami-2026-11-29-run1-before-fix.json` and `ami-2026-11-29-run2-stuck-
    same, treating the scenario's messages as one dispatch chat. The accounting of "shown by the end of the
    meeting" no longer counts the summary after the last word as during the meeting, and live cards are counted
    separately. Constants were not changed. Run 3 is the run reported above.
-4. No constant of the engine was changed at any point after this file was committed except the addition of
-   `STUCK_RANGE_DB` in item 2.
+4. **A collapse rule changed for a physical reason, after run 3, and everything was re-run.** Run 3
+   (`ami-2026-11-29-run3-single-window-collapse.json`) hid a card on the first voiced window: role 10.0%, energy 9.1%.
+   Driving the simulator showed that tapping the glasses makes a click the microphone hears, and one window of it
+   hid the wearer's own undo screen. The engine now needs two voiced windows in a row to hide a card
+   (`COLLAPSE_WINDOWS = 2`, 60 ms, inside the 250 ms budget). This was chosen from that physical observation, not from
+   the replay, and it raised the rate by about one point. The final run is the one reported above.
+5. No other constant of the engine was changed after this file was committed. The two additions are `STUCK_RANGE_DB`
+   (item 2) and `COLLAPSE_WINDOWS` (item 4).
 

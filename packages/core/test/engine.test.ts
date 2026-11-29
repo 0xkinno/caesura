@@ -208,7 +208,7 @@ describe('phase machine', () => {
     expect(unknown.rolesKnown).toBe(false)
     expect(unknown.thresholdMs).toBeGreaterThanOrEqual(known.thresholdMs + K.UNKNOWN_ROLE_PENALTY_MS - 1)
   })
-  it('collapses on the first voiced window after a release', () => {
+  it('collapses on the second voiced window after a release, and a one-window click does not', () => {
     const specs = [...exchange(), { start: 12_500, end: 13_500, role: 'other' as const }]
     const r = drive(synth(15_000, specs), {}, 1)
     const rel = r.events.find((e) => e.kind === 'release' && e.origin === 'TALKING')!
@@ -216,6 +216,15 @@ describe('phase machine', () => {
     if (rel.kind !== 'release' || col.kind !== 'collapse') throw new Error('x')
     expect(col.atMs).toBeGreaterThan(rel.atMs)
     expect(col.atMs).toBeLessThanOrEqual(12_500 + K.OPEN_WINDOWS * K.WIN_MS)
+  })
+  it('a single voiced window (a tap on the glasses) leaves the card up', () => {
+    const wins = synth(14_000, exchange())
+    // put one 30 ms click in the middle of the pause that follows the exchange
+    const click = wins.find((x) => x.tMs >= 11_700)!
+    click.rmsDb = VOICED_DB; click.zcr = VOICED_ZCR
+    const r = drive(wins, {}, 1)
+    expect(r.events.some((e) => e.kind === 'release' && e.origin === 'TALKING')).toBe(true)
+    expect(r.events.filter((e) => e.kind === 'collapse' && (e as { atMs: number }).atMs > 11_000)).toHaveLength(0) // an earlier inbox card did collapse at the first words
   })
   it('gives only one card per lull even if speech never resumes', () => {
     expect(drive(synth(20_000, exchange()), {}, 5).events.filter((e) => e.kind === 'release' && e.origin === 'TALKING')).toHaveLength(1)

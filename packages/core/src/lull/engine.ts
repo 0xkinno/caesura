@@ -276,8 +276,8 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
       }
       s.openCount++
       addVote(s, w)
-      // Never fight the conversation: the first voiced window already hides a shown card.
-      if (s.phase === 'PAUSE') {
+      // Never fight the conversation: two voiced windows in a row hide a shown card (a lone click does not).
+      if (s.phase === 'PAUSE' && s.openCount >= K.COLLAPSE_WINDOWS) {
         events.push({ kind: 'collapse', atMs: w.tMs })
         setPhase(s, s.pauseOrigin, w.tMs, events)
       }

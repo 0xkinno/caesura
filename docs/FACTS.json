@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T05:17:42.905Z",
-  "commit": "34ea4df",
+  "generatedAt": "2026-11-29T05:30:28.708Z",
+  "commit": "38d1b62",
   "authors": [
     "0xkinno"
   ],
@@ -16,53 +16,53 @@
     "scenarioRatePerMinute": 0.575,
     "midSpeechDisplayPct": {
       "baseline": 83.1,
-      "role": 10,
-      "roleNoisy10": 9.4,
-      "roleNoisy25": 9.8,
-      "energy": 9.1
+      "role": 11,
+      "roleNoisy10": 10.4,
+      "roleNoisy25": 10.8,
+      "energy": 10
     },
     "midSpeechSecondsPerHour": {
       "baseline": 113.3,
-      "role": 1.9,
-      "energy": 2.7
+      "role": 2.2,
+      "energy": 3
     },
-    "exposureReductionFactorRole": 59,
+    "exposureReductionFactorRole": 53,
     "holdDelaySeconds": {
-      "roleP50": 340,
-      "roleP90": 1408,
+      "roleP50": 339,
+      "roleP90": 1405,
       "energyP50": 311,
-      "energyP90": 1310
+      "energyP90": 1289
     },
     "shownByEndOfMeetingPct": {
-      "role": 68,
-      "energy": 74.3
+      "role": 68.1,
+      "energy": 74.5
     },
     "liveCardPct": {
-      "role": 24.7,
-      "energy": 41.3
+      "role": 24.9,
+      "energy": 41.8
     },
     "cardsPerHour": {
       "role": 10,
       "energy": 14
     },
     "usefulPausePct": {
-      "role": 22.7,
-      "energy": 25.1
+      "role": 22.8,
+      "energy": 25.3
     },
     "missedLullPct": {
       "role": 80.2,
       "energy": 57.5
     },
     "roleMinusEnergyPoints": {
-      "lo": 0.53,
-      "mid": 0.91,
-      "hi": 1.28
+      "lo": 0.6,
+      "mid": 1.01,
+      "hi": 1.41
     },
     "breakthroughPipsPerHour": 1.34,
     "x3": {
       "baselinePct": 83,
-      "rolePct": 8.8,
-      "energyPct": 8.3,
+      "rolePct": 9.7,
+      "energyPct": 9.1,
       "messages": 40168
     },
     "dataSha256": "a151994a3d30036ce78c0d3ffc464e68c4756fcca185319813e3f341ee3baca5"
@@ -79,7 +79,7 @@
     "onsetMaxMs": 390,
     "releases": 17,
     "releasesInsideSpeech": 0,
-    "midSpeechRate": 0.1,
+    "midSpeechRate": 0.11,
     "misses": 6
   },
   "live": null,
