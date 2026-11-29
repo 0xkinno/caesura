@@ -20,11 +20,14 @@ Stivers et al., PNAS 2009, doi 10.1073/pnas.0903616106. Mark, Gudith and Klocke,
 Przybylski and Weinstein, 2013, doi 10.1177/0265407512453827. Roberts and David, 2016, doi 10.1016/j.chb.2015.07.058.
 AMI Meeting Corpus (Carletta et al., 2005), CC BY 4.0, via the BUT diarization setup (Apache 2.0).
 
+## Observed on the live site (2026-11-29)
+
+- `/setup` on https://caesura-kohl.vercel.app, with the real Telegram app identifiers: pressing Connect opened a WebSocket from the browser to a Telegram web DC (`vesta.web.telegram.org`) and reached the phone number prompt. No other external host was contacted and there were no page errors. A login was not completed, because that needs the owner's own phone code. Screenshot: `docs/shots/setup-live.png`.
+
 ## Not yet observed, stated exactly
 
 - **A real Telegram message sent from a real account.** The account adapter (GramJS) is built and contract tested against a fake
-  client, and the glasses controller is tested against a scripted Telegram. It has not been logged in to a real account because no
-  Telegram `api_id` and `api_hash` existed when this was written. No message ids are listed here for that reason.
+  client, and the glasses controller is tested against a scripted Telegram. The connection to Telegram is observed (above). A completed login and a sent message are not, because they need the owner's own phone code. No message ids are listed here for that reason.
 - **The away note on a real account.** Built, tested, and shown on the audit log in tests. No real message id yet.
 - **Widgets and notify on glasses or in a phone Widget preview.** Built and contract tested. No glasses or Even app were available.
   Label: built and contract-tested, not observed on glasses.

@@ -221,7 +221,7 @@ On the [desk](https://caesura-kohl.vercel.app/desk): press **Play the recorded r
 |---|---|
 | Turn-taking, hold, send binding, undo, retract | Live and tested (176 tests, property tests at 1,000 runs) |
 | Drafts (OpenRouter, Llama 3.3 70B), speech to text (Groq Whisper) | Live: measured round trips in `docs/results/live.json` |
-| Telegram account adapter | Built and contract tested against a fake client; real login is the next run (see `docs/EVIDENCE.md`) |
+| Telegram account adapter | Built and contract tested against a fake client. On the live site it connects to Telegram and reaches the phone prompt; a completed login needs your own code (see `docs/EVIDENCE.md`) |
 | Telegram in the demo and desk | Scripted stand-in, labelled as such |
 | Speaker labels | Replay only: the simulator always reports `unknown` |
 | Widgets and `notify` | Built and contract tested, not observed on glasses |
