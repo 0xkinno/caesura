@@ -16,3 +16,4 @@ playwright-report/
 
 data/generated/*.wav
 docs/results/vitest-raw.json
+!apps/site/public/caesura.ehpk

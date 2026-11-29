@@ -21,7 +21,7 @@ on the ring sends it from your own account.
 | Live | https://caesura-kohl.vercel.app (no login) |
 | Desk (no glasses needed) | https://caesura-kohl.vercel.app/desk |
 | For judges | https://caesura-kohl.vercel.app/judge, 60 second walk |
-| Glasses app | `npx @evenrealities/evenhub-simulator "https://caesura-kohl.vercel.app/g/?demo=1"` and `caesura.ehpk` |
+| Glasses app | `npx @evenrealities/evenhub-simulator "https://caesura-kohl.vercel.app/g/?demo=1"` and [`caesura.ehpk`](https://caesura-kohl.vercel.app/caesura.ehpk) |
 | Video | added after recording |
 | Tracks | 01 Messaging & News (main), 04 AI Assistants & Work, Best Telegram integration |
 | Measured | 83% of display time overlapping speech when messages show on arrival, 11% with CAESURA, on 97.4 hours of real meetings. 1 tap to reply. 175 tests. Misses published below |
