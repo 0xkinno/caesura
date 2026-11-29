@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E2418"/><stop offset="1" stop-color="#060F0A"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#33F59A" stop-opacity=".28"/><stop offset="1" stop-color="#33F59A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wave" x1="0" x2="1"><stop offset="0" stop-color="#B9AEF0"/><stop offset="1" stop-color="#33F59A"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="none" stroke="#F4F1EA" stroke-opacity=".14" stroke-width="3"/>
+  <circle cx="256" cy="256" r="230" fill="url(#glow)"/>
+  <g transform="translate(96 40) scale(.625)"><path d="M40 256 H78 l10 -34 l12 74 l12 -92 l12 118 l12 -96 l10 30 H160" fill="none" stroke="url(#wave)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M352 256 H372 l10 -30 l12 84 l12 -116 l12 98 l12 -52 l10 16 H472" fill="none" stroke="url(#wave)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 372 L254 140" stroke="#B9AEF0" stroke-width="34" stroke-linecap="round"/>
+  <path d="M286 372 L326 140" stroke="#33F59A" stroke-width="34" stroke-linecap="round"/>
+</g>
+  <text x="263" y="418" text-anchor="middle" font-family="Gambetta, Georgia, 'Times New Roman', serif" font-size="62" letter-spacing="14" fill="#F4F1EA" font-weight="500">CAESURA</text>
+</svg>
