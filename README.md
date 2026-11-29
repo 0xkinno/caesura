@@ -24,7 +24,7 @@ own account. The person across the table never sees you look away.
 | Glasses app | `npx @evenrealities/evenhub-simulator "https://caesura-kohl.vercel.app/g/?demo=1"` and [`caesura.ehpk`](https://caesura-kohl.vercel.app/caesura.ehpk) |
 | Video | added after recording |
 | Tracks | 01 Messaging & News (main), 04 AI Assistants & Work, Best Telegram integration |
-| Measured | 83% of display time overlapping speech when messages show on arrival, 11% with CAESURA, on 97.4 hours of real meetings. 1 tap to reply. 175 tests. Misses published below |
+| Measured | 83% of display time overlapping speech when messages show on arrival, 11% with CAESURA, on 97.4 hours of real meetings. 1 tap to reply. 176 tests. Misses published below |
 
 <table>
 <tr><td width="50%"><img src="docs/shots/readme-landing.png" alt="CAESURA landing page" width="100%"></td><td width="50%"><img src="docs/shots/readme-desk.png" alt="The desk: glasses display, engine timeline, held queue" width="100%"></td></tr>
@@ -219,7 +219,7 @@ On the [desk](https://caesura-kohl.vercel.app/desk): press **Play the recorded r
 
 | Part | Status |
 |---|---|
-| Turn-taking, hold, send binding, undo, retract | Live and tested (175 tests, property tests at 1,000 runs) |
+| Turn-taking, hold, send binding, undo, retract | Live and tested (176 tests, property tests at 1,000 runs) |
 | Drafts (OpenRouter, Llama 3.3 70B), speech to text (Groq Whisper) | Live: measured round trips in `docs/results/live.json` |
 | Telegram account adapter | Built and contract tested against a fake client; real login is the next run (see `docs/EVIDENCE.md`) |
 | Telegram in the demo and desk | Scripted stand-in, labelled as such |
@@ -244,7 +244,7 @@ data/ami         170 meeting speaker-turn files with attribution
 ```bash
 git clone https://github.com/0xkinno/caesura && cd caesura
 pnpm install
-pnpm test        # 175 tests, offline
+pnpm test        # 176 tests, offline
 pnpm proof       # regenerates docs/FACTS.json and docs/PROOF.md from the 170 meetings, no key needed
 pnpm build:all   # site at / and the glasses app at /g/
 ```
