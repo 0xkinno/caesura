@@ -66,7 +66,7 @@ Tick each task the moment it is done.
 
 ### Phase 9. Presentation
 - [x] 9.1 README per Section 14 from FACTS.json; 2x2 shots; mermaid diagrams render on GitHub
-- [x] 9.2 Video per Section 15; upload (Kinnoski uploads to YouTube if needed) (recorded on the live site, 2:58: apps/site/public/caesura-demo.mp4; upload to YouTube is the owner's)
+- [x] 9.2 Video per Section 15; upload (Kinnoski uploads to YouTube if needed) (2:50, uploaded to YouTube: https://youtu.be/SWjnIotmHdw)
 - [x] 9.3 `PITCH.md`, `SUBMISSION_DORAHACKS.md` (live form fields), feature requests (5)
 - [ ] 9.4 Red team rounds until clean (16.10) (red team: pending)
 - [ ] 9.5 Lane check round two (V5 22.8) on the gallery; if a direct rival appears, lead the judge door with what only CAESURA proves

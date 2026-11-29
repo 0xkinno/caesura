@@ -11,7 +11,7 @@ bypassed. The fields below follow the organisers' rubric and the usual BUIDL for
 | Live demo | https://caesura-kohl.vercel.app (no login). Desk: /desk. Judges: /judge |
 | Source | https://github.com/0xkinno/caesura (MIT, single author) |
 | Glasses app | `npx @evenrealities/evenhub-simulator "https://caesura-kohl.vercel.app/g/?demo=1"` and `caesura.ehpk` |
-| Video | https://caesura-kohl.vercel.app/caesura-demo.mp4 (2:59). Upload to YouTube for the form if it needs a platform link |
+| Video | https://youtu.be/SWjnIotmHdw (2:50) |
 | What it does | Holds Telegram while people talk, shows one message in the pause with a drafted reply, one tap sends it from your own account threaded to the message, with a 4 second undo and a 60 second retract. |
 | Problem | Messages light up in your eye while someone is speaking to you. You look away from them or miss the two that mattered. |
 | How it uses the sponsor stack | `AudioEvent.speakerRole` and PCM on the G2 microphone decide when anything may enter the eye. Menu, long press, ring source, `isWearing`, Widgets and notify. File and line for each: `docs/SDK_SURFACE.md` |

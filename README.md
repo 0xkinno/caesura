@@ -22,7 +22,7 @@ own account. The person across the table never sees you look away.
 | Desk (no glasses needed) | https://caesura-kohl.vercel.app/desk |
 | For judges | https://caesura-kohl.vercel.app/judge, 60 second walk |
 | Glasses app | `npx @evenrealities/evenhub-simulator "https://caesura-kohl.vercel.app/g/?demo=1"` and [`caesura.ehpk`](https://caesura-kohl.vercel.app/caesura.ehpk) |
-| Video | [2:59, narrated, recorded on the live site](https://caesura-kohl.vercel.app/caesura-demo.mp4) (generated voices and a scripted Telegram, labelled in the picture) |
+| Video | [2:50, narrated, on YouTube](https://youtu.be/SWjnIotmHdw) (live site recordings, generated voices and a scripted Telegram, labelled in the picture) |
 | Tracks | 01 Messaging & News (main), 04 AI Assistants & Work, Best Telegram integration |
 | Measured | 83% of display time overlapping speech when messages show on arrival, 11% with CAESURA, on 97.4 hours of real meetings. 1 tap to reply. 178 tests. Misses published below |
 
