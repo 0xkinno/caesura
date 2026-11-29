@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-11-29T05:00:26.026Z",
+  "commit": "b5e52a4",
+  "authors": [
+    "0xkinno"
+  ],
+  "sdkVersion": "0.0.16",
+  "replay": {
+    "source": "ami-2026-11-29.json",
+    "corpus": "AMI Meeting Corpus speaker turns (manual annotations v1.6.2, via the BUT diarization setup), CC BY 4.0",
+    "meetings": 170,
+    "wearerMeetingPairs": 678,
+    "meetingHours": 97.4,
+    "wearerHours": 389.3,
+    "messages": 13521,
+    "scenarioRatePerMinute": 0.575,
+    "midSpeechDisplayPct": {
+      "baseline": 83.1,
+      "role": 10,
+      "roleNoisy10": 9.4,
+      "roleNoisy25": 9.8,
+      "energy": 9.1
+    },
+    "midSpeechSecondsPerHour": {
+      "baseline": 113.3,
+      "role": 1.9,
+      "energy": 2.7
+    },
+    "exposureReductionFactorRole": 59,
+    "holdDelaySeconds": {
+      "roleP50": 340,
+      "roleP90": 1408,
+      "energyP50": 311,
+      "energyP90": 1310
+    },
+    "shownByEndOfMeetingPct": {
+      "role": 68,
+      "energy": 74.3
+    },
+    "liveCardPct": {
+      "role": 24.7,
+      "energy": 41.3
+    },
+    "cardsPerHour": {
+      "role": 10,
+      "energy": 14
+    },
+    "usefulPausePct": {
+      "role": 22.7,
+      "energy": 25.1
+    },
+    "missedLullPct": {
+      "role": 80.2,
+      "energy": 57.5
+    },
+    "roleMinusEnergyPoints": {
+      "lo": 0.53,
+      "mid": 0.91,
+      "hi": 1.28
+    },
+    "breakthroughPipsPerHour": 1.34,
+    "x3": {
+      "baselinePct": 83,
+      "rolePct": 8.8,
+      "energyPct": 8.3,
+      "messages": 40168
+    },
+    "dataSha256": "a151994a3d30036ce78c0d3ffc464e68c4756fcca185319813e3f341ee3baca5"
+  },
+  "tests": null,
+  "probe": null,
+  "live": null,
+  "tapsToReply": 1,
+  "undoSeconds": 4,
+  "retractSeconds": 60
+}

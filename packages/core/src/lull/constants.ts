@@ -24,6 +24,8 @@ export const ZCR_MIN = 0.02
 export const ZCR_MAX = 0.35
 /** A segment longer than this is treated as a stuck noise floor and the floor is re-learned. */
 export const STUCK_SEGMENT_MS = 45_000
+/** ...and only when its level barely moves. Speech swings by far more than this; a fan does not. */
+export const STUCK_RANGE_DB = 3
 
 export const TALKING_MIN_SEGMENTS = 2
 export const TALKING_WINDOW_MS = 20_000

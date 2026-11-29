@@ -124,6 +124,6 @@ for (const rate of RATES) {
   console.log(`\n== rate ${rate.label}`)
   for (const p of POLICIES) {
     const m = toMetrics(agg[rate.label]![p])
-    console.log(p.padEnd(22), 'midSpeech', (m.midSpeechDisplayRate * 100).toFixed(1) + '%', 'other', (m.midOtherSpeechRate * 100).toFixed(1) + '%', 'delayP50', m.holdDelayP50s.toFixed(0) + 's', 'P90', m.holdDelayP90s.toFixed(0) + 's', 'shown', (m.shownDuringMeetingShare * 100).toFixed(0) + '%', 'useful', (m.usefulPauseRate * 100).toFixed(0) + '%', 'missed', (m.missedLullRate * 100).toFixed(0) + '%', 'rel/h', m.releasesPerHour.toFixed(1))
+    console.log(p.padEnd(22), 'midSpeech', (m.midSpeechDisplayRate * 100).toFixed(1) + '%', 'other', (m.midOtherSpeechRate * 100).toFixed(1) + '%', 'overlap s/h', m.midSpeechSecondsPerHour.toFixed(1), 'delayP50', m.holdDelayP50s.toFixed(0) + 's', 'P90', m.holdDelayP90s.toFixed(0) + 's', 'shownByEnd', (m.shownDuringMeetingShare * 100).toFixed(0) + '%', 'live', (m.liveCardShare * 100).toFixed(0) + '%', 'useful', (m.usefulPauseRate * 100).toFixed(0) + '%', 'missed', (m.missedLullRate * 100).toFixed(0) + '%', 'rel/h', m.releasesPerHour.toFixed(1))
   }
 }

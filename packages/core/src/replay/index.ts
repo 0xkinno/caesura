@@ -24,6 +24,8 @@ export const REPLAY = {
   prefixMs: 1_000,
   tailMs: 15_000,
   voicedDb: -28,
+  /** Voiced levels swing by this much either way, like syllables do. A constant level would look like a fan. */
+  voicedJitterDb: 6,
   silentDb: -62,
   voicedZcr: 0.12,
   silentZcr: 0.01,
@@ -34,6 +36,8 @@ export const REPLAY = {
   pipShowMs: 3_000,
   pipMinGapMs: 8_000,
   vipShare: 0.04,
+  /** The product merges messages from one chat within this window into one card (section 6.5). */
+  mergeMs: 120_000,
   silenceMs: 3_000,
 } as const
 
@@ -157,6 +161,8 @@ export interface Raw {
   overlapOtherMs: number
   delaysMs: number[]
   shownDuringMeeting: number
+  /** Messages consumed by a live card (as opposed to the catch-up summary). */
+  shownLive: number
   releases: number
   usefulReleases: number
   idleReleases: number
@@ -168,13 +174,13 @@ export interface Raw {
   pipSuppressed: number
   collapses: number
   /** per-card record, kept so /desk can draw the decision */
-  cards: { start: number; end: number; collapsed: boolean; consumed: boolean }[]
+  cards: { start: number; end: number; collapsed: boolean; consumed: boolean; origin: 'IDLE' | 'TALKING'; overlapMs: number }[]
 }
 
 function emptyRaw(): Raw {
   return {
     hoursMs: 0, arrivals: 0, vipArrivals: 0, heldArrivals: 0, displayMs: 0, overlapAnyMs: 0, overlapOtherMs: 0, delaysMs: [],
-    shownDuringMeeting: 0, releases: 0, usefulReleases: 0, idleReleases: 0, eligibleSilences: 0, missedSilences: 0,
+    shownDuringMeeting: 0, shownLive: 0, releases: 0, usefulReleases: 0, idleReleases: 0, eligibleSilences: 0, missedSilences: 0,
     pips: 0, pipMs: 0, pipOverlapMs: 0, pipSuppressed: 0, collapses: 0, cards: [],
   }
 }
@@ -239,12 +245,14 @@ export function replayMeeting(inp: ReplayInput): Raw {
     }
     raw.delaysMs = arrS.map(() => 0)
     raw.shownDuringMeeting = arrS.length
+    raw.shownLive = arrS.length
     return raw
   }
 
   // --- caesura policies
   const noise = policy === 'caesura-role-noisy10' ? 0.1 : policy === 'caesura-role-noisy25' ? 0.25 : 0
   const rng = mulberry32(inp.seed ^ 0x9e3779b9)
+  const levelRng = mulberry32(inp.seed ^ 0x51ed270b)
   const wL = label(wS, 'self', noise, rng)
   const oL = label(oS, 'other', noise, rng)
   const energyOnly = policy === 'caesura-energy'
@@ -259,8 +267,9 @@ export function replayMeeting(inp: ReplayInput): Raw {
   let sIdx = 0
 
   let st: EngineState = initialState()
-  const queue: { at: number }[] = []
-  let card: { start: number; limit: number } | null = null
+  /** One entry per card: messages from the same chat within the merge window share a card. */
+  const queue: { ats: number[]; lastAt: number }[] = []
+  let card: { start: number; limit: number; origin: 'IDLE' | 'TALKING' } | null = null
   let ai = 0
   let wi = 0
   let oi = 0
@@ -283,11 +292,14 @@ export function replayMeeting(inp: ReplayInput): Raw {
     if (!collapsed) raw.usefulReleases++
     if (collapsed) raw.collapses++
     if (consumed) {
-      const item = queue.shift() as { at: number }
-      raw.delaysMs.push(c.start - item.at)
-      raw.shownDuringMeeting++
+      const item = queue.shift() as { ats: number[] }
+      for (const at of item.ats) {
+        raw.delaysMs.push(c.start - at)
+        raw.shownDuringMeeting++
+        raw.shownLive++
+      }
     }
-    if (inp.keepCards) raw.cards.push({ start: c.start, end, collapsed, consumed })
+    if (inp.keepCards) raw.cards.push({ start: c.start, end, collapsed, consumed, origin: c.origin, overlapMs: overlapWith(aS, c.start, end) })
     st = control(st, { type: 'card-done' }, end).state
     setWaiting(end)
   }
@@ -307,7 +319,11 @@ export function replayMeeting(inp: ReplayInput): Raw {
           raw.pipOverlapMs += overlapWith(aS, a.at, a.at + P.pipShowMs)
         } else raw.pipSuppressed++
       } else {
-        queue.push({ at: a.at })
+        const g = queue[queue.length - 1]
+        if (g && a.at - g.lastAt <= P.mergeMs && !(card && queue.length === 1)) {
+          g.ats.push(a.at)
+          g.lastAt = a.at
+        } else queue.push({ ats: [a.at], lastAt: a.at })
         changed = true
       }
     }
@@ -336,7 +352,7 @@ export function replayMeeting(inp: ReplayInput): Raw {
     }
     const w: Win = {
       tMs: t,
-      rmsDb: voiced ? P.voicedDb : P.silentDb,
+      rmsDb: voiced ? P.voicedDb + (levelRng() * 2 - 1) * P.voicedJitterDb : P.silentDb,
       zcr: voiced ? P.voicedZcr : P.silentZcr,
       role,
       direction: null,
@@ -348,14 +364,17 @@ export function replayMeeting(inp: ReplayInput): Raw {
         raw.releases++
         if (e.origin === 'IDLE') raw.idleReleases++
         releaseTimes.push(e.atMs)
-        card = { start: e.atMs, limit: e.atMs + P.cardMaxMs }
+        card = { start: e.atMs, limit: e.atMs + P.cardMaxMs, origin: e.origin }
       } else if (e.kind === 'collapse') {
         if (card) finishCard(Math.min(card.limit, e.atMs + P.displayLatencyMs), true)
       } else if (e.kind === 'phase' && e.to === 'AFTER') {
         // conversation over: the catch-up summary is shown in silence
         for (const it of queue) {
-          raw.delaysMs.push(e.atMs - it.at)
-          raw.shownDuringMeeting++
+          for (const at of it.ats) {
+            raw.delaysMs.push(e.atMs - at)
+            // a summary after the last word of the meeting is not "during the meeting"
+            if (e.atMs <= dur + P.prefixMs) raw.shownDuringMeeting++
+          }
         }
         queue.length = 0
         setWaiting(e.atMs)
@@ -363,7 +382,7 @@ export function replayMeeting(inp: ReplayInput): Raw {
     }
   }
   if (card) finishCard(Math.min((card as { limit: number }).limit, total), false)
-  for (const it of queue) raw.delaysMs.push(Math.max(0, dur + P.prefixMs - it.at))
+  for (const it of queue) for (const at of it.ats) raw.delaysMs.push(Math.max(0, dur + P.prefixMs - at))
 
   for (const sl of silences) {
     if (!sl.eligible) continue
@@ -383,6 +402,7 @@ export function addRaw(a: Raw, b: Raw): Raw {
   a.overlapOtherMs += b.overlapOtherMs
   for (const d of b.delaysMs) a.delaysMs.push(d)
   a.shownDuringMeeting += b.shownDuringMeeting
+  a.shownLive += b.shownLive
   a.releases += b.releases
   a.usefulReleases += b.usefulReleases
   a.idleReleases += b.idleReleases
@@ -403,9 +423,13 @@ export interface Metrics {
   displayMinutes: number
   midSpeechDisplayRate: number
   midOtherSpeechRate: number
+  /** Seconds per hour of meeting in which something was on the display while anyone spoke. */
+  midSpeechSecondsPerHour: number
+  displaySecondsPerHour: number
   holdDelayP50s: number
   holdDelayP90s: number
   shownDuringMeetingShare: number
+  liveCardShare: number
   releasesPerHour: number
   usefulPauseRate: number
   missedLullRate: number
@@ -427,9 +451,12 @@ export function toMetrics(r: Raw): Metrics {
     displayMinutes: r.displayMs / 60_000,
     midSpeechDisplayRate: div(r.overlapAnyMs, r.displayMs),
     midOtherSpeechRate: div(r.overlapOtherMs, r.displayMs),
+    midSpeechSecondsPerHour: div(r.overlapAnyMs / 1000, hours),
+    displaySecondsPerHour: div(r.displayMs / 1000, hours),
     holdDelayP50s: pct(r.delaysMs, 0.5) / 1000,
     holdDelayP90s: pct(r.delaysMs, 0.9) / 1000,
     shownDuringMeetingShare: div(r.shownDuringMeeting, r.heldArrivals),
+    liveCardShare: div(r.shownLive, r.heldArrivals),
     releasesPerHour: div(r.releases, hours),
     usefulPauseRate: div(r.usefulReleases, r.releases),
     missedLullRate: div(r.missedSilences, r.eligibleSilences),

@@ -45,6 +45,9 @@ export interface EngineState {
   inSpeech: boolean
   speechStartMs: number
   lastVoiceMs: number
+  /** Level range of the current speech segment, to tell stationary noise from speech. */
+  segMinDb: number
+  segMaxDb: number
   votes: { self: number; other: number; unknown: number }
   dirVotes: Record<string, number>
   segments: Segment[]
@@ -88,6 +91,8 @@ export function initialState(cfg: Partial<EngineConfig> = {}): EngineState {
     inSpeech: false,
     speechStartMs: 0,
     lastVoiceMs: NEVER,
+    segMinDb: 0,
+    segMaxDb: 0,
     votes: { self: 0, other: 0, unknown: 0 },
     dirVotes: {},
     segments: [],
@@ -243,9 +248,10 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
     s.floorDb = Math.min(w.rmsDb, s.floorDb + (K.FLOOR_RISE_DB_PER_S * K.WIN_MS) / 1000)
   }
 
-  // A segment that never ends means the floor is wrong (a fan, a step in room noise). Re-learn.
+  // A segment that never ends AND never changes level means the floor is wrong (a fan, a step in room
+  // noise). Re-learn. Long segments with speech dynamics are just a lively conversation and are kept.
   let stuck = false
-  if (s.inSpeech && tEnd - s.speechStartMs > K.STUCK_SEGMENT_MS) {
+  if (s.inSpeech && tEnd - s.speechStartMs > K.STUCK_SEGMENT_MS && s.segMaxDb - s.segMinDb < K.STUCK_RANGE_DB) {
     closeSegment(s, w.tMs, events)
     s.floorDb = w.rmsDb
     stuck = true
@@ -262,6 +268,11 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
         s.candidateStartMs = w.tMs
         s.votes = { self: 0, other: 0, unknown: 0 }
         s.dirVotes = {}
+        s.segMinDb = w.rmsDb
+        s.segMaxDb = w.rmsDb
+      } else {
+        s.segMinDb = Math.min(s.segMinDb, w.rmsDb)
+        s.segMaxDb = Math.max(s.segMaxDb, w.rmsDb)
       }
       s.openCount++
       addVote(s, w)
@@ -277,6 +288,8 @@ export function step(prev: EngineState, w: Win): { state: EngineState; events: E
       }
     } else {
       addVote(s, w)
+      s.segMinDb = Math.min(s.segMinDb, w.rmsDb)
+      s.segMaxDb = Math.max(s.segMaxDb, w.rmsDb)
     }
   } else if (!s.inSpeech) {
     s.openCount = 0

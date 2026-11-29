@@ -94,6 +94,20 @@ describe('voice activity', () => {
   })
 })
 
+describe('long segments', () => {
+  it('keeps a lively conversation: 3 minutes of continuous speech with dynamics is not stuck noise', () => {
+    const wins: Win[] = []
+    for (let t = 0; t < 1000; t += 30) wins.push(w(t, SILENT_DB, 0.01))
+    for (let t = 1000; t < 1000 + 180_000; t += 30) wins.push(w(t, -28 + 6 * Math.sin(t / 97), VOICED_ZCR, 'other'))
+    for (let t = 181_000; t < 186_000; t += 30) wins.push(w(t, SILENT_DB, 0.01))
+    const r = drive(wins, {}, 1)
+    const segs = r.events.filter((e) => e.kind === 'segment')
+    expect(segs).toHaveLength(1) // one unbroken segment, floor never reset
+    const rel = r.events.filter((e) => e.kind === 'release' && e.origin === 'TALKING')
+    for (const e of rel) expect((e as { atMs: number }).atMs).toBeGreaterThan(181_000 - 100)
+  })
+})
+
 describe('roles', () => {
   it('segment role is the majority of known window roles', () => {
     const wins = synth(3000, [{ start: 600, end: 1500, role: 'self' }])

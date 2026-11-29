@@ -1,0 +1,306 @@
+{
+  "generatedAt": "2026-11-29T04:53:20.445Z",
+  "corpus": "AMI Meeting Corpus speaker turns (manual annotations v1.6.2, via the BUT diarization setup), CC BY 4.0",
+  "dataSha256": "a151994a3d30036ce78c0d3ffc464e68c4756fcca185319813e3f341ee3baca5",
+  "meetings": 170,
+  "wearerMeetingPairs": 678,
+  "meetingHours": 97.41421777777778,
+  "ownExport": null,
+  "constants": {
+    "BUDGET_WINDOW_MS": 600000,
+    "CARDS_PER_10_MIN": 3,
+    "CARDS_PER_LULL": 1,
+    "END_OF_CONVERSATION_MS": 8000,
+    "FLOOR_INITIAL_DB": -60,
+    "FLOOR_RISE_DB_PER_S": 0.5,
+    "HANGOVER_MS": 200,
+    "LULL_GAP_MULTIPLIER": 2.5,
+    "LULL_MAX_MS": 2400,
+    "LULL_MIN_MS": 1200,
+    "LULL_PERCENTILE": 0.75,
+    "LULL_START_MS": 1600,
+    "MAX_GAPS_KEPT": 40,
+    "MAX_TURN_GAP_MS": 4000,
+    "MIN_DB": -96,
+    "MIN_GAPS_FOR_MODEL": 4,
+    "OPEN_WINDOWS": 3,
+    "SAMPLE_RATE": 16000,
+    "SPEECH_OVER_FLOOR_DB": 9,
+    "STUCK_SEGMENT_MS": 45000,
+    "TALKING_MIN_SEGMENTS": 2,
+    "TALKING_MIN_SPEECH_MS": 3000,
+    "TALKING_SPEECH_LOOKBACK_MS": 30000,
+    "TALKING_WINDOW_MS": 20000,
+    "UNIVERSAL_TURN_GAP_MS": 200,
+    "UNKNOWN_ROLE_PENALTY_MS": 300,
+    "WARMUP_WINDOWS": 10,
+    "WIN_MS": 30,
+    "WIN_SAMPLES": 480,
+    "ZCR_MAX": 0.35,
+    "ZCR_MIN": 0.02,
+    "REPLAY": {
+      "prefixMs": 1000,
+      "tailMs": 15000,
+      "voicedDb": -28,
+      "silentDb": -62,
+      "voicedZcr": 0.12,
+      "silentZcr": 0.01,
+      "baselineShowMs": 4000,
+      "cardMaxMs": 4000,
+      "cardReadMs": 2000,
+      "displayLatencyMs": 250,
+      "pipShowMs": 3000,
+      "pipMinGapMs": 8000,
+      "vipShare": 0.04,
+      "silenceMs": 3000
+    }
+  },
+  "rates": {
+    "scenario": {
+      "perMinute": 0.575,
+      "metrics": {
+        "baseline": {
+          "hours": 389.29936,
+          "messages": 13521,
+          "displayMinutes": 884.0961,
+          "midSpeechDisplayRate": 0.8312404424511468,
+          "midOtherSpeechRate": 0.6524698502798508,
+          "holdDelayP50s": 0,
+          "holdDelayP90s": 0,
+          "shownDuringMeetingShare": 1,
+          "releasesPerHour": 0,
+          "usefulPauseRate": 0,
+          "missedLullRate": 0,
+          "eligibleSilences": 0,
+          "breakthroughPipsPerHour": 0,
+          "pipSpeechOverlapShare": 0
+        },
+        "caesura-role": {
+          "hours": 389.29936,
+          "messages": 13521,
+          "displayMinutes": 152.04166666666666,
+          "midSpeechDisplayRate": 0.2974748150178132,
+          "midOtherSpeechRate": 0.1827161414086052,
+          "holdDelayP50s": 166.2,
+          "holdDelayP90s": 677.16,
+          "shownDuringMeetingShare": 0.9989997691775026,
+          "releasesPerHour": 10.945304405329617,
+          "usefulPauseRate": 0.30063365407181414,
+          "missedLullRate": 0.813754524514643,
+          "eligibleSilences": 9117,
+          "breakthroughPipsPerHour": 1.3434391466762237,
+          "pipSpeechOverlapShare": 0.8433244104525178
+        },
+        "caesura-role-noisy10": {
+          "hours": 389.29936,
+          "messages": 13521,
+          "displayMinutes": 185.78983333333332,
+          "midSpeechDisplayRate": 0.3189639906740502,
+          "midOtherSpeechRate": 0.22414753588059627,
+          "holdDelayP50s": 163.563,
+          "holdDelayP90s": 668.762,
+          "shownDuringMeetingShare": 0.9989997691775026,
+          "releasesPerHour": 12.843586488300419,
+          "usefulPauseRate": 0.3132,
+          "missedLullRate": 0.7483913911692922,
+          "eligibleSilences": 9014,
+          "breakthroughPipsPerHour": 1.3434391466762237,
+          "pipSpeechOverlapShare": 0.8433244104525178
+        },
+        "caesura-role-noisy25": {
+          "hours": 389.29936,
+          "messages": 13521,
+          "displayMinutes": 211.44483333333332,
+          "midSpeechDisplayRate": 0.34501292299252223,
+          "midOtherSpeechRate": 0.26278501326981285,
+          "holdDelayP50s": 161.479,
+          "holdDelayP90s": 663.871,
+          "shownDuringMeetingShare": 0.9989997691775026,
+          "releasesPerHour": 14.492702993398192,
+          "usefulPauseRate": 0.32151719248493443,
+          "missedLullRate": 0.7036578503095104,
+          "eligibleSilences": 8885,
+          "breakthroughPipsPerHour": 1.3434391466762237,
+          "pipSpeechOverlapShare": 0.8433244104525178
+        },
+        "caesura-energy": {
+          "hours": 389.29936,
+          "messages": 13521,
+          "displayMinutes": 245.93883333333332,
+          "midSpeechDisplayRate": 0.3854888037879337,
+          "midOtherSpeechRate": 0.30046671496232463,
+          "holdDelayP50s": 159.791,
+          "holdDelayP90s": 647.093,
+          "shownDuringMeetingShare": 0.9989997691775026,
+          "releasesPerHour": 15.748805751953972,
+          "usefulPauseRate": 0.3681291795791877,
+          "missedLullRate": 0.6299898224584417,
+          "eligibleSilences": 8843,
+          "breakthroughPipsPerHour": 1.3434391466762237,
+          "pipSpeechOverlapShare": 0.8433244104525178
+        }
+      },
+      "roleVsEnergy": {
+        "lo": -0.10728409413489776,
+        "mid": -0.08845288785622957,
+        "hi": -0.07086615712633149
+      },
+      "worstMeetings": {
+        "caesura-role": [],
+        "caesura-energy": [
+          {
+            "meeting": "EN2009d",
+            "wearer": "FEE096",
+            "midSpeechRate": 0.8751133958270335,
+            "releases": 23
+          },
+          {
+            "meeting": "EN2009d",
+            "wearer": "MEE095",
+            "midSpeechRate": 0.8519893111638885,
+            "releases": 22
+          },
+          {
+            "meeting": "EN2005a",
+            "wearer": "FEE085",
+            "midSpeechRate": 0.8220198675496688,
+            "releases": 22
+          },
+          {
+            "meeting": "EN2005a",
+            "wearer": "FEE083",
+            "midSpeechRate": 0.7982738443534231,
+            "releases": 23
+          }
+        ]
+      }
+    },
+    "x3": {
+      "perMinute": 1.7249999999999999,
+      "metrics": {
+        "baseline": {
+          "hours": 389.29936,
+          "messages": 40168,
+          "displayMinutes": 2529.8716833333333,
+          "midSpeechDisplayRate": 0.8300418675384597,
+          "midOtherSpeechRate": 0.6508447882346813,
+          "holdDelayP50s": 0,
+          "holdDelayP90s": 0,
+          "shownDuringMeetingShare": 1,
+          "releasesPerHour": 0,
+          "usefulPauseRate": 0,
+          "missedLullRate": 0,
+          "eligibleSilences": 0,
+          "breakthroughPipsPerHour": 0,
+          "pipSpeechOverlapShare": 0
+        },
+        "caesura-role": {
+          "hours": 389.29936,
+          "messages": 40168,
+          "displayMinutes": 198.5415,
+          "midSpeechDisplayRate": 0.2517351116349311,
+          "midOtherSpeechRate": 0.15900856999670102,
+          "holdDelayP50s": 173.48,
+          "holdDelayP90s": 699.898,
+          "shownDuringMeetingShare": 0.9985997666277713,
+          "releasesPerHour": 13.763187280862729,
+          "usefulPauseRate": 0.3288540500186637,
+          "missedLullRate": 0.838699053108275,
+          "eligibleSilences": 12145,
+          "breakthroughPipsPerHour": 4.0996728070654935,
+          "pipSpeechOverlapShare": 0.8246311612364244
+        },
+        "caesura-role-noisy10": {
+          "hours": 389.29936,
+          "messages": 40168,
+          "displayMinutes": 238.66283333333334,
+          "midSpeechDisplayRate": 0.2806401220131328,
+          "midOtherSpeechRate": 0.20578053977123928,
+          "holdDelayP50s": 172.311,
+          "holdDelayP90s": 694.065,
+          "shownDuringMeetingShare": 0.9985997666277713,
+          "releasesPerHour": 15.902928789813577,
+          "usefulPauseRate": 0.34679373283799064,
+          "missedLullRate": 0.7875061891401222,
+          "eligibleSilences": 12118,
+          "breakthroughPipsPerHour": 4.0996728070654935,
+          "pipSpeechOverlapShare": 0.8246311612364244
+        },
+        "caesura-role-noisy25": {
+          "hours": 389.29936,
+          "messages": 40168,
+          "displayMinutes": 262.27433333333335,
+          "midSpeechDisplayRate": 0.3005311232640631,
+          "midOtherSpeechRate": 0.23210340826335782,
+          "holdDelayP50s": 171.715,
+          "holdDelayP90s": 693.351,
+          "shownDuringMeetingShare": 0.9985997666277713,
+          "releasesPerHour": 17.390216105158768,
+          "usefulPauseRate": 0.3514032496307238,
+          "missedLullRate": 0.755019416673552,
+          "eligibleSilences": 12103,
+          "breakthroughPipsPerHour": 4.0996728070654935,
+          "pipSpeechOverlapShare": 0.8246311612364244
+        },
+        "caesura-energy": {
+          "hours": 389.29936,
+          "messages": 40168,
+          "displayMinutes": 293.08116666666666,
+          "midSpeechDisplayRate": 0.3376976912539018,
+          "midOtherSpeechRate": 0.2644335727247344,
+          "holdDelayP50s": 171.522,
+          "holdDelayP90s": 691.412,
+          "shownDuringMeetingShare": 0.9985997666277713,
+          "releasesPerHour": 18.45109634909238,
+          "usefulPauseRate": 0.3895308366977586,
+          "missedLullRate": 0.7009098428453268,
+          "eligibleSilences": 12090,
+          "breakthroughPipsPerHour": 4.0996728070654935,
+          "pipSpeechOverlapShare": 0.8246311612364244
+        }
+      },
+      "roleVsEnergy": {
+        "lo": -0.10063624084448708,
+        "mid": -0.08621563741395766,
+        "hi": -0.07092896144511796
+      },
+      "worstMeetings": {
+        "caesura-role": [],
+        "caesura-energy": [
+          {
+            "meeting": "EN2009d",
+            "wearer": "MEE095",
+            "midSpeechRate": 0.8531379420197515,
+            "releases": 23
+          },
+          {
+            "meeting": "EN2009d",
+            "wearer": "FEE096",
+            "midSpeechRate": 0.8182655410590944,
+            "releases": 23
+          },
+          {
+            "meeting": "EN2009d",
+            "wearer": "MEE094",
+            "midSpeechRate": 0.8158579519363233,
+            "releases": 23
+          },
+          {
+            "meeting": "EN2009d",
+            "wearer": "FEE083",
+            "midSpeechRate": 0.7858603564125036,
+            "releases": 24
+          },
+          {
+            "meeting": "EN2005a",
+            "wearer": "FEO084",
+            "midSpeechRate": 0.7428154631655726,
+            "releases": 24
+          }
+        ]
+      }
+    }
+  },
+  "elapsedSeconds": 57.672,
+  "limits": "Roles are annotation labels (an upper bound) except the noisy policies. Voiced windows are synthetic levels, so this tests turn and gap logic on real timing, not the audio front end."
+}
